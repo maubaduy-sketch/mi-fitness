@@ -400,12 +400,13 @@ function entro(u){
   const antes=ls('uid');if(antes&&antes!==u.id){S={ej:[],reg:[],cal:[]};pend=[];ls('nube',S);ls('pend',pend)}
   usr=u;ls('uid',u.id);mezcla();pinta();estado();sube();
 }
+const SINNUBE='No se pudo conectar con tu cuenta. Revisa tu internet; si está bien, puede que tu proyecto de Supabase esté en pausa. Puedes usar la app sin entrar: todo se guarda en este teléfono y se sube cuando entres.';
 $('lgF').onsubmit=async e=>{e.preventDefault();
   if(!sb||!navigator.onLine){$('lgMsg').textContent='Necesitas internet para entrar la primera vez.';return}
   $('lgMsg').textContent='Entrando…';
   try{const{data,error}=await sb.auth.signInWithPassword({email:$('lgMail').value.trim(),password:$('lgPass').value});
-    if(error){$('lgMsg').textContent=/invalid/i.test(error.message)?'Correo o contraseña incorrectos.':error.message;return}
-    $('lgPass').value='';$('lgMsg').textContent='';entro(data.user)}catch(x){$('lgMsg').textContent='No hubo conexión. Intenta de nuevo.'}};
+    if(error){$('lgMsg').textContent=/invalid/i.test(error.message)?'Correo o contraseña incorrectos.':error.name==='AuthRetryableFetchError'||/load failed|failed to fetch|network/i.test(error.message)?SINNUBE:error.message;return}
+    $('lgPass').value='';$('lgMsg').textContent='';entro(data.user)}catch(x){$('lgMsg').textContent=SINNUBE}};
 $('salir').onclick=async()=>{
   if(pend.length)return toast('Tienes cambios sin subir. Conéctate a internet antes de salir.');
   try{await sb.auth.signOut({scope:'local'})}catch(e){}
