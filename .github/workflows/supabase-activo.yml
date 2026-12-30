@@ -1,0 +1,37 @@
+# Consulta la base de datos cada dos días para que el plan gratis de Supabase no la pause por falta de uso.
+# Solo usa la clave pública de config.js y no lee datos: sin iniciar sesión, la tabla rechaza la consulta, y eso ya cuenta como respuesta.
+name: Mantener Supabase activo
+on:
+  schedule:
+    - cron: '23 15 */2 * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/supabase-activo.yml']
+permissions:
+  contents: read
+  actions: write
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar la base de datos
+        run: |
+          URL=$(grep -o 'https://[a-z0-9]*\.supabase\.co' config.js)
+          KEY=$(grep -o "sb_publishable[^']*" config.js)
+          for i in 1 2 3 4; do
+            COD=$(curl -s -m 30 -o r.json -w '%{http_code}' -H "apikey: $KEY" "$URL/rest/v1/docs?select=id&limit=1" || true)
+            echo "Intento $i: HTTP $COD $(head -c 200 r.json 2>/dev/null)"
+            # 200, o el rechazo 42501 que da la propia base de datos: las dos significan que está activa
+            if [ "$COD" = 200 ] || grep -q 42501 r.json 2>/dev/null; then echo "Supabase está activo"; exit 0; fi
+            sleep 30
+          done
+          echo "::error::Supabase no respondió. Revisa si el proyecto está en pausa: https://supabase.com/dashboard/projects"
+          exit 1
+      - name: Mantener encendida esta tarea
+        # GitHub apaga las tareas programadas de un repositorio público tras 60 días sin cambios; volver a activarla lo evita
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-activo.yml/enable"
