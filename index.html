@@ -161,12 +161,12 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 .ej .fi1{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 0;border:0;background:none;text-align:left;font-weight:500}
 .ej .fi1 span{font-weight:400;font-size:15px;color:var(--mute);text-align:right;flex:none;max-width:64%}.ej .fi1 span.vd{color:var(--green);font-weight:600}
 .ej .cue{display:grid;gap:8px;padding:0 0 12px}.ej form{display:grid;gap:8px}.ej .f3{margin:0}.ej .av{font-size:14px;padding:7px 12px}
-.men{padding-top:6px;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}.men p{font-size:14px;line-height:1.35}.men .ghost{padding:0 12px;font-size:14px}.men .hint{font-size:13px}
-#menC{align-content:space-between;gap:6px}#v-comida .pan{gap:6px}#v-comida .pan .hero{padding:8px 16px;gap:6px}#v-comida .pan .panel{padding:8px 14px}#menC>.now{align-items:center}#menC>.now .ghost{font-size:14px;padding:0 12px}
-.enl{border:0;background:none;color:var(--blueT);font-size:14px;padding:10px 8px;margin:-10px 0}
+.men{padding:14px 0 0;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}.men b{font-size:17px}.men ul{list-style:none;margin:4px 0 0;padding:0;font-size:15px;line-height:1.5}.men .ghost{padding:0 14px;font-size:15px}
+#v-comida .pan{gap:14px;min-height:0}#v-comida .pan .hero{padding:16px 18px;gap:14px}#v-comida .pan .nav2 h1{font-size:40px;margin:2px 0}#v-comida .pan h3{font-size:19px}#v-comida .lis{padding:4px 18px}#v-comida .lis>details>summary{min-height:56px}#v-comida .pan .panel{padding:16px 18px;gap:14px}#menC>.now{align-items:center}#menC>.now .ghost{font-size:15px;padding:0 14px}
+.enl{border:0;background:none;color:var(--blueT);font-size:15px;padding:10px 0;margin:-4px 0 -10px}
 .pan .nav2 h1{font-size:34px;margin:0}.pan .nav2>div{text-align:center;font-size:14px;line-height:1.3}
-#v-comida .mac{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:13px}#v-comida .mac>p{grid-column:1/-1}
-#conC{grid-template-columns:minmax(0,1fr) auto;align-items:center}#conC p{font-size:14px;line-height:1.35}#conC .ghost{font-size:14px;padding:0 12px}
+#v-comida .mac{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:14px}#v-comida .mac>p{grid-column:1/-1}
+#conC{grid-template-columns:minmax(0,1fr) auto;align-items:center}#conC p{font-size:15px;line-height:1.4}#conC .ghost{font-size:15px;padding:0 14px}
 .lis{padding:2px 14px;gap:0}.lis>details{border-top:1px solid var(--line)}.lis>details:first-child{border-top:0}.lis>details>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-size:17px;font-weight:500;list-style:none}.lis>details>summary::-webkit-details-marker{display:none}
 .lis>details>summary span{margin-left:auto;font-size:15px;font-weight:400;color:var(--mute)}.lis>details>summary::after{content:'+';font-size:22px;font-weight:400;color:var(--blueT)}.lis>details[open]>summary::after{content:'−'}
 .lis .cuerpo{display:grid;gap:12px;padding-bottom:14px}
@@ -602,27 +602,27 @@ const GRASA={h:[[12,'Abdomen marcado'],[15,'Se nota algo de abdomen'],[20,'Plano
 const MOM=['Desayuno','Comida','Cena','Snack'],plan=()=>D.aj.find(o=>o.id==='plan');
 let fCom=null,mom=null;const fecC=()=>fCom||hoy(),momA=()=>{const h=new Date().getHours();return mom||(h<12?'Desayuno':h<18?'Comida':'Cena')};
 // semana de comidas: [texto, [[alimento, porciones]]]
-const DES=[['2 huevos enteros, ½ taza de claras y 3 rebanadas de jamón',[['Huevo con jamón y claras',1]]],['2 huevos enteros, ½ taza de claras y 1 salchicha de pavo',[['Huevo con salchicha y claras',1]]],['2 burritas: en cada una, 1 tortilla de harina, 2 rebanadas de jamón y 1 de manchego',[['Burritas con doble jamón',1]]]];
-const pol=n=>[`Pollo a la plancha: 2 porciones (toda tu mano, un dedo de grueso)`+(n?`. Arroz: ${n} cucharadas`:', sin arroz'),[['Pechuga de pollo',2],...(n?[['Arroz',n/6]]:[])]],tor=c=>[`Media barra de ${c}: 1 porción, 2 rebanadas de manchego, 2 cucharadas de pesto, lechuga y tomate`,[['Chapata de pollo o bistec',1]]],PLA=['1 plátano',[['Plátano',1]]];
+const DES=[['2 huevos enteros|½ taza de claras|3 rebanadas de jamón',[['Huevo con jamón y claras',1]]],['2 huevos enteros|½ taza de claras|1 salchicha de pavo',[['Huevo con salchicha y claras',1]]],['2 burritas de tortilla de harina|En cada una, 2 rebanadas de jamón y 1 de manchego',[['Burritas con doble jamón',1]]]];
+const pol=n=>[`2 porciones de pollo a la plancha (toda tu mano, un dedo de grueso)|`+(n?`${n} cucharadas de arroz`:'Sin arroz'),[['Pechuga de pollo',2],...(n?[['Arroz',n/6]]:[])]],tor=c=>[`Media barra con 1 porción de ${c}|2 rebanadas de manchego|2 cucharadas de pesto|Lechuga y tomate`,[['Chapata de pollo o bistec',1]]],PLA=['1 plátano',[['Plátano',1]]];
 const SEM=[
-  {d:0,Comida:pol(0),Cena:['Texas: cheeseburger con papas y Coca Cero. Usa tu comida libre',[['Cheeseburger de Texas Roadhouse',1]]]},
+  {d:0,Comida:pol(0),Cena:['Texas: cheeseburger con papas|Coca Cero|Usa tu comida libre',[['Cheeseburger de Texas Roadhouse',1]]]},
   {d:1,Comida:pol(3),Cena:tor('pollo'),Snack:PLA},
-  {d:0,Comida:pol(3),Cena:['Media barra de empanizado: 1 porción, 2 rebanadas de manchego, 2 cucharadas de pesto',[['Chapata de pollo empanizado',1]]]},
-  {d:0,Comida:['Res delgadita: 2 porciones (2 filetes como toda tu mano). Arroz: 3 cucharadas',[['Bistec de res',2],['Arroz',.5]]],Cena:tor('bistec'),Snack:PLA},
-  {d:0,Comida:[pol(3)[0]+'. Frijol: 4 cucharadas',[...pol(3)[1],['Frijoles de la olla',1]]],Cena:tor('pollo'),Snack:PLA},
+  {d:0,Comida:pol(3),Cena:['Media barra con 1 porción de empanizado|2 rebanadas de manchego|2 cucharadas de pesto',[['Chapata de pollo empanizado',1]]]},
+  {d:0,Comida:['2 porciones de res delgadita (2 filetes como toda tu mano)|3 cucharadas de arroz',[['Bistec de res',2],['Arroz',.5]]],Cena:tor('bistec'),Snack:PLA},
+  {d:0,Comida:[pol(3)[0]+'|4 cucharadas de frijol',[...pol(3)[1],['Frijoles de la olla',1]]],Cena:tor('pollo'),Snack:PLA},
   {d:1,Comida:pol(6),Cena:['4 trozos de pizza de pepperoni',[['Pizza de pepperoni, 4 trozos',1]]],Snack:PLA},
-  {d:0,Comida:['Hamburguesa búfalo de Mítica, sin papas',[['Hamburguesa búfalo de Mítica',1]]],Cena:['4 tacos de bistec',[['Taco de bistec',4]]]}];
+  {d:0,Comida:['Hamburguesa búfalo de Mítica|Sin papas',[['Hamburguesa búfalo de Mítica',1]]],Cena:['4 tacos de bistec',[['Taco de bistec',4]]]}];
 const menu=f=>{const x=SEM[dt(f).getDay()],c=ls('des');return{Desayuno:DES[c&&c.f===f&&DES[c.i]?c.i:x.d],Comida:x.Comida,Cena:x.Cena,...(x.Snack?{Snack:x.Snack}:{})}};
 const cosas=l=>l.map(([n,q])=>({...AL.find(o=>o.n===n),q}));
 function pintaMenu(f){
   const M=menu(f),t=suma(Object.values(M).flatMap(x=>cosas(x[1])));
   $('menC').innerHTML=`<div class="now"><div><h3>${f===hoy()?'Hoy te toca':'Te tocaba'}</h3><span class="hint">${n0(t.k)} kcal · ${n0(t.p)} g proteína</span></div><button type="button" class="ghost" data-sem>Ver semana</button></div>`+MOM.filter(m=>M[m]).map(m=>{const x=suma(cosas(M[m][1])),ya=delDia(f).some(o=>o.pl&&o.m===m);
-    return`<div class="men"><div><b>${m}</b> <span class="hint">${n0(x.k)} kcal · ${n0(x.p)} g</span><p>${M[m][0]}${m==='Desayuno'&&!ya?'<button type="button" class="enl" data-des>Cambiar</button>':''}</p></div><button type="button" class="ghost" data-m="${m}" ${ya?'disabled':''} aria-label="${m}: ${ya?'anotado':'me lo comí'}">${ya?'Listo ✓':'Lo comí'}</button></div>`}).join('');
+    return`<div class="men"><div><b>${m}</b> <span class="hint">${n0(x.k)} kcal · ${n0(x.p)} g</span><ul>${M[m][0].split('|').map(x=>`<li>${x}</li>`).join('')}</ul>${m==='Desayuno'&&!ya?'<button type="button" class="enl" data-des>Cambiar desayuno</button>':''}</div><button type="button" class="ghost" data-m="${m}" ${ya?'disabled':''} aria-label="${m}: ${ya?'anotado':'me lo comí'}">${ya?'Listo ✓':'Lo comí'}</button></div>`}).join('');
 }
 function pintaSem(){
   const P=plan(),r=P&&calculaPlan(P),hd=dt(hoy()).getDay();
   $('semL').innerHTML=(r?`<p class="hint">Tu meta: ${n0(r.k)} kcal y ${n0(r.p)} g de proteína al día.</p>`:'')+[1,2,3,4,5,6,0].map(d=>{const x=SEM[d],M={Desayuno:DES[x.d],Comida:x.Comida,Cena:x.Cena,...(x.Snack?{Snack:x.Snack}:{})},t=suma(Object.values(M).flatMap(y=>cosas(y[1])));
-    return`<h3>${['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][d]}${d===hd?' (hoy)':''}</h3><p class="hint" style="margin:0">${n0(t.k)} kcal · ${n0(t.p)} g proteína</p>`+MOM.filter(m=>M[m]).map(m=>`<p style="margin:6px 0"><b>${m}:</b> ${M[m][0]}</p>`).join('')}).join('');
+    return`<h3>${['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][d]}${d===hd?' (hoy)':''}</h3><p class="hint" style="margin:0">${n0(t.k)} kcal · ${n0(t.p)} g proteína</p>`+MOM.filter(m=>M[m]).map(m=>`<p style="margin:6px 0"><b>${m}:</b> ${M[m][0].split('|').map((x,i)=>i&&!/^(Coca|Texas)/.test(x)?x[0].toLowerCase()+x.slice(1):x).join(', ')}</p>`).join('')}).join('');
   $('semH').showModal();$('semH').scrollTop=0;
 }
 function calculaPlan(x){
