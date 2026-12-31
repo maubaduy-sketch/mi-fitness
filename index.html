@@ -126,6 +126,9 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 .wx{position:absolute;top:calc(28px + env(safe-area-inset-top));right:20px;min-height:44px;border:0;padding:0 6px}
 .wrapd :focus-visible{outline-color:#fff}
 .guia{width:100%;border-collapse:collapse;margin-bottom:12px}.guia caption{text-align:left;font-weight:500;padding:4px 0}.guia td{padding:8px 0;border-top:1px solid var(--line)}.guia td:last-child{text-align:right;font-weight:600}
+.qm{width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--solid);color:var(--blueT);font:inherit;font-size:20px;font-weight:600}
+.hoja{border:0;margin:auto auto 0;width:min(560px,100%);max-width:none;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;background:var(--solid);color:var(--ink);padding:20px 18px calc(22px + env(safe-area-inset-bottom))}.hoja::backdrop{background:rgba(0,0,0,.5)}.hoja h3{margin-top:14px}
+.guia{font-size:15px}.guia th{font-weight:400;font-size:13px;color:var(--mute);text-align:right;padding:6px 0 6px 6px}.guia td{padding-left:6px;text-align:right}.guia td+td{white-space:nowrap}.guia th:first-child,.guia td:first-child{text-align:left;padding-left:0}.guia td:last-child{font-weight:400}.guia td:nth-child(2){font-weight:600}.guia .uno td{background:var(--blue2)}
 </style>
 </head>
 <body>
@@ -167,16 +170,12 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
   <div class="panel"><h3>¿Cumpliste más o menos este día?</h3><p class="hint" id="cuQ"></p><div class="sino tres" id="cuB"></div></div>
   <div class="panel" id="paC"></div>
   <div class="panel" id="metaC" hidden></div>
-  <div class="panel"><h3>Agregar comida</h3><div class="mom" id="mom" role="group" aria-label="Momento del día"></div>
-    <details id="guia"><summary style="min-height:44px;display:flex;align-items:center;color:var(--blueT);cursor:pointer">¿Cuánto es una porción?</summary>
-      <table class="guia"><caption>Pollo, de un dedo de grueso</caption><tbody><tr><td>Media palma</td><td>0.5</td></tr><tr><td>Tu palma, sin dedos</td><td>1</td></tr><tr><td>Toda tu mano, con dedos</td><td>2</td></tr></tbody></table>
-      <table class="guia"><caption>Res delgadita, de medio dedo</caption><tbody><tr><td>Tu palma, sin dedos</td><td>0.5</td></tr><tr><td>Toda tu mano, con dedos</td><td>1</td></tr><tr><td>Más grande que tu mano</td><td>1.5</td></tr></tbody></table>
-      <p class="hint">Si son varios trozos, júntalos con la vista y compáralos con tu mano. Un puño cerrado es 1 taza de arroz o pasta.</p></details>
+  <div class="panel"><div class="fin"><h3>Agregar comida</h3><button type="button" class="qm" data-guia aria-label="Ver cuánto es una porción">?</button></div><div class="mom" id="mom" role="group" aria-label="Momento del día"></div>
     <label>Buscar<input id="bus" type="search" autocomplete="off" placeholder="Ej. huevo, pollo, tortilla"></label><div class="ali" id="ali"></div>
     <details id="nueD"><summary style="min-height:44px;display:flex;align-items:center;color:var(--blueT);cursor:pointer">Agregar algo que no está</summary>
       <form id="nueF" autocomplete="off" style="display:grid;gap:10px"><div class="d2"><label>Nombre<input id="nN" maxlength="60" required></label><label>Porción<input id="nP" maxlength="40" placeholder="1 plato"></label></div>
       <div class="d4"><label>Kcal<input id="nK" type="number" inputmode="decimal" min="0" max="5000" step="any" required></label><label>Proteína<input id="nPr" type="number" inputmode="decimal" min="0" max="400" step="any" required></label><label>Carbos<input id="nC" type="number" inputmode="decimal" min="0" max="900" step="any"></label><label>Grasa<input id="nG" type="number" inputmode="decimal" min="0" max="400" step="any"></label></div><button class="go">Guardar y agregar</button></form></details></div>
-  <div class="panel"><h3>Lo que comiste</h3><div class="reg" id="regC"></div><button class="ghost" type="button" id="ayer">Copiar lo del día anterior</button></div>
+  <div class="panel"><div class="fin"><h3>Lo que comiste</h3><button type="button" class="qm" data-guia aria-label="Ver cuánto es una porción">?</button></div><div class="reg" id="regC"></div><button class="ghost" type="button" id="ayer">Copiar lo del día anterior</button></div>
   <details class="panel" id="planD"><summary>Mi plan</summary><div id="planR"></div>
     <form id="planF" autocomplete="off" style="display:grid;gap:12px">
       <div class="d2"><label>Sexo<select id="pS"><option value="h">Hombre</option><option value="m">Mujer</option></select></label><label>Edad<input id="pE" type="number" inputmode="numeric" min="12" max="90" required></label></div>
@@ -203,6 +202,12 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 </section>
 </main>
 <dialog class="wrapd" id="wrap" aria-label="Resumen de la semana"><div class="pist" id="wP" tabindex="0"></div><div class="pasos" id="wI" aria-hidden="true"></div><button type="button" class="wx" id="wX">Cerrar</button><div class="wb"><button type="button" id="wA">Atrás</button><button type="button" id="wS">Siguiente</button></div></dialog>
+<dialog class="hoja" id="guia" aria-labelledby="guiaT"><div class="fin"><h2 id="guiaT" style="margin:0">¿Cuánto es una porción?</h2><button type="button" class="qm" id="guiaX" aria-label="Cerrar">✕</button></div>
+<p class="hint">Mide el grueso con tu dedo acostado junto a la carne. Plancha y empanizado van en kcal.</p>
+<h3>Pollo: un dedo de grueso</h3><table class="guia"><thead><tr><th>Se ve como</th><th>Anota</th><th>Prot.</th><th>Plancha</th><th>Empan.</th></tr></thead><tbody><tr><td>Media palma</td><td>0.5</td><td>15 g</td><td>80</td><td>145</td></tr><tr class="uno"><td>Tu palma, sin dedos</td><td>1</td><td>30 g</td><td>165</td><td>290</td></tr><tr><td>Toda tu mano, con dedos</td><td>2</td><td>60 g</td><td>330</td><td>580</td></tr></tbody></table>
+<p class="hint">Una pechuga entera suele ser del tamaño de toda tu mano: cuenta como 2.</p>
+<h3>Res delgadita: medio dedo</h3><table class="guia"><thead><tr><th>Se ve como</th><th>Anota</th><th>Prot.</th><th>Plancha</th><th>Empan.</th></tr></thead><tbody><tr><td>Tu palma, sin dedos</td><td>0.5</td><td>15 g</td><td>110</td><td>155</td></tr><tr class="uno"><td>Toda tu mano, con dedos</td><td>1</td><td>30 g</td><td>215</td><td>310</td></tr><tr><td>Más grande que tu mano</td><td>1.5</td><td>45 g</td><td>325</td><td>465</td></tr></tbody></table>
+<p class="hint">Varios trozos: júntalos con la vista y compáralos con tu mano. Un puño cerrado es 1 taza de arroz o pasta.</p></dialog>
 <nav class="nav" aria-label="Páginas"><div>
   <a href="#comida"><svg viewBox="0 0 24 24"><path d="M7 3v7a2.5 2.5 0 005 0V3M9.5 3v18M17 21v-7h-2.500c0-6 1-9.500 2.500-11z"/></svg>Comida</a>
   <a href="#pulso"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>Pulso</a>
@@ -669,7 +674,8 @@ const wi=()=>Math.round($('wP').scrollLeft/($('wP').clientWidth||1)),irW=i=>$('w
 function pasoW(){const i=wi(),l=[...$('wI').children];l.forEach((x,j)=>x.classList.toggle('si',j<=i));$('wA').style.visibility=i?'':'hidden';$('wS').textContent=i===l.length-1?'Listo':'Siguiente'}
 $('wP').onscroll=pasoW;$('wA').onclick=()=>irW(wi()-1);$('wS').onclick=()=>wi()>=$('wI').children.length-1?$('wrap').close():irW(wi()+1);$('wX').onclick=()=>$('wrap').close();
 $('wrap').onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();irW(wi()+1)}if(e.key==='ArrowLeft'){e.preventDefault();irW(wi()-1)}};
-document.addEventListener('click',e=>{if(e.target.closest('[data-wrap]'))abreW()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-wrap]'))abreW();if(e.target.closest('[data-guia]')){$('guia').showModal();$('guia').scrollTop=0}});
+$('guiaX').onclick=()=>$('guia').close();$('guia').onclick=e=>{if(e.target===$('guia')){const b=$('guia').getBoundingClientRect();if(e.clientY<b.top||e.clientX<b.left||e.clientX>b.right)$('guia').close()}};
 
 /* ---------- cuenta y respaldo ---------- */
 function entro(u){
