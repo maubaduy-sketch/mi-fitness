@@ -119,6 +119,7 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
     <div id="av"><div class="pr"><i id="prI"></i></div><p id="prT" style="margin-top:8px"></p></div>
   </header>
   <p class="hint" id="status">Cargando…</p>
+  <form id="hoyF" class="panel" autocomplete="off" style="margin-top:14px" hidden><div class="fin"><label style="flex:1" for="hP">Tu peso de hoy (kg), antes de entrenar</label><input id="hP" type="number" inputmode="decimal" min="30" max="300" step="any" style="width:84px"><button class="ghost">Guardar</button></div></form>
   <div id="cards"></div>
   <details class="cta" id="cta"><summary>Cuenta y respaldo</summary><div class="g">
     <div class="panel"><h3>Tu cuenta</h3>
@@ -142,6 +143,7 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
   <header class="hero"><div class="nav2"><button type="button" id="fA" aria-label="Día anterior">‹</button><p id="fT"></p><button type="button" id="fS" aria-label="Día siguiente">›</button></div>
     <div><h1 id="fN"></h1><p id="fQ"></p></div><div class="mac" id="mac"></div></header>
   <div class="panel" id="sinP" hidden><h3>Primero, tu plan</h3><p>Llena la calculadora y te digo cuánto comer al día para tu recomposición corporal.</p><button class="go" type="button" id="irP">Calcular mi plan</button></div>
+  <div class="panel" id="metaC" hidden></div>
   <div class="panel"><h3>Agregar comida</h3><div class="mom" id="mom" role="group" aria-label="Momento del día"></div>
     <label>Buscar<input id="bus" type="search" autocomplete="off" placeholder="Ej. huevo, pollo, tortilla"></label><div class="ali" id="ali"></div>
     <details id="nueD"><summary style="min-height:44px;display:flex;align-items:center;color:var(--blueT);cursor:pointer">Agregar algo que no está</summary>
@@ -155,9 +157,10 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
       <label>¿Cómo es tu día, además del gym?<select id="pA"><option value="1.4">Casi todo sentado</option><option value="1.55">Camino bastante o estoy de pie</option><option value="1.7">Trabajo físico pesado</option></select></label>
       <p class="hint">El porcentaje es tu grasa corporal aproximada.</p><label>¿Cómo te ves hoy?<select id="pG"></select></label><label>¿Cómo te quieres ver?<select id="pM"></select></label>
       <label>Objetivo<select id="pO"><option value="recomp">Recomposición: bajar grasa y ganar músculo</option><option value="bajar">Bajar grasa más rápido</option><option value="subir">Subir músculo, aunque suba algo de grasa</option></select></label>
+      <label>¿Para cuándo?<input id="pF" type="date" required></label>
       <button class="go">Calcular</button><p class="hint">Es una estimación, no una consulta. Si tienes alguna enfermedad, tomas medicamento o has tenido problemas con la comida, ve primero con un nutriólogo.</p></form></details>
-  <details class="panel" id="cueD"><summary>Mi cuerpo</summary><p class="hint">Pésate 2 o 3 veces por semana en la mañana, antes de desayunar. Mide tu cintura a la altura del ombligo una vez por semana.</p>
-    <form id="cueF" autocomplete="off"><div class="d2" style="margin-bottom:10px"><label>Peso (kg)<input id="cP" type="number" inputmode="decimal" min="30" max="300" step="any"></label><label>Cintura (cm)<input id="cC" type="number" inputmode="decimal" min="40" max="200" step="any"></label></div><button class="go">Guardar medidas de hoy</button></form>
+  <details class="panel" id="cueD"><summary>Mi cuerpo</summary><p class="hint">Pésate en el gym 2 o 3 veces por semana: siempre en la misma báscula y antes de entrenar. También puedes anotarlo en Inicio.</p>
+    <form id="cueF" autocomplete="off"><div class="d2" style="margin-bottom:10px"><label>Peso de hoy (kg)<input id="cP" type="number" inputmode="decimal" min="30" max="300" step="any" required></label><button class="go" style="align-self:end">Guardar</button></div></form>
     <div id="aju"></div><div id="pesoG"></div><div class="reg" id="cueL"></div></details>
 </section>
 <section class="v" id="v-pulso"><header class="hero"><h1>Pulso</h1><p>Esta página todavía no existe. Aquí irán los datos de tu banda: sueño, pulso y recuperación.</p></header></section>
@@ -347,6 +350,7 @@ function pinta(){
   const f=document.activeElement;
   if(dibujado===r+hoy()&&$('cards').contains(f)&&f.tagName==='INPUT'){sucio=true;return}
   sucio=false;dibujado=r+hoy();
+  $('hoyF').hidden=!gs.length||!D.ej.length||D.cue.some(o=>o.fecha===hoy()&&o.p);
   const man=SEMANA[(d.getDay()+1)%7];
   $('cards').innerHTML=gs.length?gs.map(g=>{const l=es.filter(e=>e.grupo===g);return l.length?`<section><h2>${g}</h2><div class="g">${l.map(e=>tarjeta(vista(e))).join('')}</div></section>`:''}).join('')||`<p class="none">${D.ej.length?'No hay ejercicios para esta rutina.':'Aún no están tus ejercicios. Abre “Cuenta y respaldo” aquí abajo: entra a tu cuenta y pega tu respaldo.'}</p>`
     :`<p class="none">Descansa. ${man==='Descanso'?'Mañana también es día libre.':`Mañana toca ${man}: ${lista(RU[man]).toLowerCase()}.`} Si vas a entrenar hoy, toca “Cambiar rutina”.</p>`;
@@ -441,7 +445,7 @@ const GRASA={h:[[12,'Abdomen marcado'],[15,'Se nota algo de abdomen'],[20,'Plano
 const MOM=['Desayuno','Comida','Cena','Snack'],plan=()=>D.aj.find(o=>o.id==='plan');
 let fCom=null,mom=null;const fecC=()=>fCom||hoy(),momA=()=>{const h=new Date().getHours();return mom||(h<12?'Desayuno':h<18?'Comida':'Cena')};
 function calculaPlan(x){
-  const imc=x.w/(x.t/100)**2,tmb=x.g?370+21.6*x.w*(1-x.g/100):10*x.w+6.25*x.t-5*x.e+(x.s==='h'?5:-161),gasto=tmb*x.a,avisos=[];
+  const magra=x.g?x.lm||x.w*(1-x.g/100):null,imc=x.w/(x.t/100)**2,tmb=x.g?370+21.6*magra:10*x.w+6.25*x.t-5*x.e+(x.s==='h'?5:-161),gasto=tmb*x.a,avisos=[];
   const g=x.g?x.g-(x.s==='m'?8:0):null;
   let f=x.o==='subir'?.08:x.o==='bajar'?-.2:g==null?-.1:g>=25?-.2:g>=20?-.15:g>=15?-.1:0;
   if(f<0&&x.e<18){f=0;avisos.push('Eres menor de edad: no te pongo a comer menos de lo que gastas. Para bajar grasa, hazlo con un nutriólogo.')}
@@ -450,7 +454,7 @@ function calculaPlan(x){
   if(k<piso){k=piso;avisos.push('Es el mínimo que te recomiendo; no bajes de ahí.')}
   k=Math.round(k/10)*10;
   const ref=Math.min(x.w,25*(x.t/100)**2),p=Math.round(ref*2),gr=Math.round(ref*.8),c=Math.max(0,Math.round((k-p*4-gr*9)/4));
-  let meta=null;if(x.g&&x.m&&x.m<x.g&&x.e>=18){const pf=x.w*(1-x.g/100)/(1-x.m/100),d=(gasto-k)*7/7700;if(pf/(x.t/100)**2>=18.5)meta={quita:x.w-pf,pf,sem:d>.05?Math.ceil((x.w-pf)/d):null}}
+  let meta=null;if(x.g&&x.m&&x.m<x.g&&x.e>=18){const pf=magra/(1-x.m/100),d=(gasto-k)*7/7700;if(pf/(x.t/100)**2>=18.5)meta={quita:x.w-pf,pf,sem:d>.05?Math.ceil((x.w-pf)/d):null}}
   return{k,p,c,g:gr,gasto:Math.round(gasto/10)*10,avisos,meta};
 }
 const suma=l=>l.reduce((a,o)=>{const q=+o.q||1;a.k+=(+o.k||0)*q;a.p+=(+o.p||0)*q;a.c+=(+o.c||0)*q;a.g+=(+o.g||0)*q;return a},{k:0,p:0,c:0,g:0}),n0=n=>Math.round(n).toLocaleString('es-MX');
@@ -468,7 +472,7 @@ function pintaCom(){
   pintaAli();
   $('regC').innerHTML=l.length?MOM.map(m=>{const x=l.filter(o=>o.m===m);return x.length?`<h3>${m} <small style="display:inline">${n0(suma(x).k)} kcal</small></h3>`+x.map(o=>`<div><span><b>${esc(o.n)}</b><small>${n0(o.k*o.q)} kcal · ${n0(o.p*o.q)} g proteína · ${esc(o.por||'1 porción')}</small></span><span class="ct"><button type="button" data-id="${esc(o.id)}" data-q="-.5" aria-label="${o.q<=.5?'Quitar':'Menos'}">${o.q<=.5?'✕':'−'}</button><output>${fn(o.q)}</output><button type="button" data-id="${esc(o.id)}" data-q=".5" aria-label="Más">+</button></span></div>`).join(''):''}).join(''):'<p class="hint">Nada anotado este día.</p>';
   $('ayer').hidden=!!l.length||!delDia(ymd(mas(dt(f),-1))).length;
-  pintaPlan(P,r);pintaCue(P,r);
+  pintaPlan(P,r);pintaMeta(P,r);pintaCue(P,r);
 }
 function pintaAli(){
   const q=norm($('bus').value.trim()),uso=new Map();for(const o of D.com)if(o.a)uso.set(o.a,(uso.get(o.a)||0)+1);
@@ -488,9 +492,9 @@ $('ayer').onclick=()=>{const f=fecC(),ids=[];for(const o of delDia(ymd(mas(dt(f)
 const dia1=n=>{const f=ymd(mas(dt(fecC()),n));fCom=f>=hoy()?null:f;pintaCom()};$('fA').onclick=()=>dia1(-1);$('fS').onclick=()=>dia1(1);
 /* plan */
 const opG=()=>{const s=$('pS').value,a=$('pG').value,b=$('pM').value,o=GRASA[s].map(([v,t])=>`<option value="${v}">${t} (${v}%)</option>`).join('');$('pG').innerHTML='<option value="">No sé</option>'+o;$('pM').innerHTML='<option value="">No sé</option>'+o;$('pG').value=a;$('pM').value=b;if($('pG').selectedIndex<0)$('pG').value='';if($('pM').selectedIndex<0)$('pM').value=''};
-opG();$('pS').onchange=opG;let planPuesto=null;
+const FMETA='2027-07-01';opG();$('pS').onchange=opG;$('pF').value=FMETA;let planPuesto=null;
 function pintaPlan(P,r){
-  if(P&&planPuesto!==P.ts&&!$('planF').contains(document.activeElement)){planPuesto=P.ts;$('pS').value=P.s;opG();for(const[i,k]of[['pE','e'],['pT','t'],['pW','w'],['pA','a'],['pG','g'],['pM','m'],['pO','o']])$(i).value=P[k]??''}
+  if(P&&planPuesto!==P.ts&&!$('planF').contains(document.activeElement)){planPuesto=P.ts;$('pS').value=P.s;opG();for(const[i,k]of[['pE','e'],['pT','t'],['pW','w'],['pA','a'],['pG','g'],['pM','m'],['pO','o']])$(i).value=P[k]??'';$('pF').value=P.f||FMETA}
   if(!r){$('planR').innerHTML='';return}
   const m=r.meta;
   $('planR').innerHTML=`<div class="pl"><div><b>${n0(r.k)}</b><span>kcal</span></div><div><b>${r.p} g</b><span>proteína</span></div><div><b>${r.c} g</b><span>carbos</span></div><div><b>${r.g} g</b><span>grasa</span></div></div>
@@ -498,10 +502,30 @@ function pintaPlan(P,r){
   ${m?`<p style="margin:0 0 12px">Para verte como quieres, serían cerca de ${fn(Math.round(m.quita))} kg menos de grasa${m.sem?`, unas ${m.sem<=52?m.sem+' semanas':fn(Math.round(m.sem/4.3))+' meses'} siendo constante`:''}. En la báscula bajarías menos si ganas músculo.</p>`:''}${r.avisos.map(a=>`<p class="av" style="margin-bottom:12px">${a}</p>`).join('')}`;
 }
 $('planF').onsubmit=e=>{e.preventDefault();const v=i=>num($(i).value),w=v('pW'),old=plan();
-  const o={id:'plan',s:$('pS').value,e:v('pE'),t:v('pT'),w,a:v('pA'),g:v('pG'),m:v('pM'),o:$('pO').value,aj:old&&old.o===$('pO').value?old.aj||0:0,ts:Date.now()};
+  const o={id:'plan',s:$('pS').value,e:v('pE'),t:v('pT'),w,a:v('pA'),g:v('pG'),m:v('pM'),o:$('pO').value,f:$('pF').value||FMETA,lm:v('pG')?w*(1-v('pG')/100):null,w0:old?.w0??old?.w??w,aj:old&&old.o===$('pO').value?old.aj||0:0,ts:Date.now()};
   document.activeElement?.blur?.();planPuesto=o.ts;put('aj',o);if(!D.cue.some(x=>x.fecha===hoy()&&x.p))put('cue',{...(D.cue.find(x=>x.fecha===hoy())||{}),id:'c-'+hoy(),fecha:hoy(),p:w});
   $('planD').open=true;$('planD').scrollIntoView({block:'start'});toast('Plan listo',old?()=>put('aj',old):null)};
 $('irP').onclick=()=>{$('planD').open=true;$('planD').scrollIntoView({block:'start'})};
+/* meta con fecha */
+const pesoA=P=>{const l=D.cue.filter(o=>o.p&&dt(hoy())-dt(o.fecha)<=14*864e5).sort((a,b)=>a.fecha<b.fecha?1:-1).slice(0,3);return l.length?l.reduce((s,o)=>s+o.p,0)/l.length:P.w};
+function pintaMeta(P,r){
+  const c=$('metaC');c.hidden=!P;if(!P)return;
+  const F=P.f||FMETA,d=Math.round((dt(F)-dt(hoy()))/864e5),fx=x=>x.getDate()+' de '+MES[x.getMonth()]+(x.getFullYear()!==dt(F).getFullYear()?' de '+x.getFullYear():''),w=pesoA(P),w0=P.w0??P.w,u=x=>fn(x.toFixed(1)),cam=w-w0;
+  let t;
+  if(d<=0)t='Llegó tu fecha. Compara tus fotos y tus pesos del gym, y pon una nueva en Mi plan.';
+  else if(P.e<18)t='Tu enfoque: proteína diaria, entrenar y dormir bien.';
+  else if(!P.g||!P.m)t='Elige en Mi plan cómo te ves hoy y cómo te quieres ver, y te digo si alcanzas a llegar.';
+  else{
+    const lm=P.lm||P.w*(1-P.g/100),pf=lm/(1-P.m/100),x=(r.gasto-r.k)*7/7700,falta=w-pf,sem=d/7;
+    if(P.m>=P.g)t='Tu meta es ganar músculo: mide tu avance por los pesos que subes en el gym.';
+    else if(falta<=.3)t='Ya estás cerca del peso que calculé para tu meta. Mantén la proteína y sigue subiendo pesos.';
+    else if(!r.meta)t='Esa meta te dejaría en un peso muy bajo para tu estatura. Elige una menos marcada en Mi plan.';
+    else if(x<=.05)t='Con tu plan comes casi lo que gastas, así que el avance será lento y vendrá de ganar músculo.';
+    else if(falta/x<=sem)t=`Sí alcanzas: a este ritmo llegarías cerca del ${fx(mas(dt(hoy()),Math.ceil(falta/x*7)))}. Te quedan ${u(falta)} kg de grasa por bajar.`;
+    else{const w1=w-x*sem;t=`Vas a avanzar mucho, pero quizá no completo: para esa fecha estarías cerca de ${Math.round((1-lm/w1)*100)}% de grasa, y tu meta es ${P.m}%. No te conviene comer menos para apurarlo, porque perderías músculo.`}
+  }
+  c.innerHTML=`<div class="now"><h3>Mi meta: ${fx(dt(F))}</h3><b>${d>0?d+(d===1?' día':' días'):''}</b></div><p>${t}</p>${D.cue.some(o=>o.p)?`<p class="hint">Empezaste en ${u(w0)} kg y vas en ${u(w)} kg${Math.abs(cam)>=.1?` (${cam<0?'−':'+'}${u(Math.abs(cam))})`:''}.</p>`:''}`;
+}
 /* cuerpo */
 function ajuste(P,r){
   // tendencia de peso de las últimas 4 semanas (kg por semana, recta de mínimos cuadrados)
@@ -514,16 +538,17 @@ function ajuste(P,r){
   return{txt:t+' Vas bien, no cambies nada.'};
 }
 function pintaCue(P,r){
-  const l=[...D.cue].sort((a,b)=>a.fecha<b.fecha?1:-1),A=P&&r?ajuste(P,r):null;
+  const l=D.cue.filter(o=>o.p).sort((a,b)=>a.fecha<b.fecha?1:-1),A=P&&r?ajuste(P,r):null;
   $('aju').innerHTML=A?`<p class="av">${A.txt}</p>${A.d?`<button type="button" class="ghost" data-d="${A.d}" style="margin-top:8px">Aplicar a mi plan</button>`:''}`:'';
   const g=l.filter(o=>o.p).slice(0,60).reverse(),W=$('pesoG').clientWidth;
   if(g.length>1&&W){const v=g.map(o=>+o.p),mn=Math.min(...v)-.5,mx=Math.max(...v)+.5,x=i=>38+(W-90)*(dt(g[i].fecha)-dt(g[0].fecha))/(dt(g.at(-1).fecha)-dt(g[0].fecha)),y=n=>12+100*(mx-n)/(mx-mn);
     $('pesoG').innerHTML=`<svg role="img" aria-label="Tu peso de ${fn(v[0])} a ${fn(v.at(-1))} kilos">${[mx-.5,mn+.5].map(n=>`<line x1="38" x2="${W-52}" y1="${y(n)}" y2="${y(n)}" stroke="var(--line)"/><text x="32" y="${y(n)+4}" text-anchor="end">${Math.round(n)}</text>`).join('')}<polyline fill="none" stroke="var(--blue)" stroke-width="2" points="${g.map((o,i)=>x(i)+','+y(o.p)).join(' ')}"/>${g.map((o,i)=>`<circle cx="${x(i)}" cy="${y(o.p)}" r="4" fill="var(--blue)"/>`).join('')}<text x="${x(g.length-1)+8}" y="${y(v.at(-1))+4}" style="fill:var(--ink);font-weight:600">${fn(v.at(-1))}</text><text x="38" y="140">${corta(g[0].fecha)}</text><text x="${W-52}" y="140" text-anchor="end">${corta(g.at(-1).fecha)}</text></svg>`}
   else $('pesoG').innerHTML='';
-  $('cueL').innerHTML=l.slice(0,10).map(o=>`<div><span><b>${[o.p?fn(o.p)+' kg':'',o.c?'cintura '+fn(o.c)+' cm':''].filter(Boolean).join(' · ')}</b><small>${corta(o.fecha)}</small></span><button type="button" class="qx" data-id="${esc(o.id)}" aria-label="Borrar">✕</button></div>`).join('');
+  $('cueL').innerHTML=l.slice(0,10).map(o=>`<div><span><b>${fn(o.p)+' kg'}</b><small>${corta(o.fecha)}</small></span><button type="button" class="qx" data-id="${esc(o.id)}" aria-label="Borrar">✕</button></div>`).join('');
 }
 $('cueD').addEventListener('toggle',()=>pintaCom());
-$('cueF').onsubmit=e=>{e.preventDefault();const p=num($('cP').value),c=num($('cC').value);if(p==null&&c==null)return toast('Pon tu peso o tu cintura');const old=D.cue.find(o=>o.fecha===hoy()),id='c-'+hoy(),o={...(old||{}),id,fecha:hoy()};if(p!=null)o.p=p;if(c!=null)o.c=c;e.target.reset();document.activeElement?.blur?.();put('cue',o);toast('Medidas guardadas',()=>old?put('cue',old):del('cue',id))};
+const pesa=(e,i)=>{e.preventDefault();const p=num($(i).value);if(!(p>=30&&p<=300))return toast('Revisa tu peso');const id='c-'+hoy(),old=D.cue.find(o=>o.id===id);$(i).value='';document.activeElement?.blur?.();put('cue',{...(old||{}),id,fecha:hoy(),p});toast('Peso guardado: '+fn(p)+' kg',()=>old?put('cue',old):del('cue',id))};
+$('cueF').onsubmit=e=>pesa(e,'cP');$('hoyF').onsubmit=e=>pesa(e,'hP');
 $('cueL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=D.cue.find(x=>x.id===b.dataset.id);del('cue',o.id);toast('Medida borrada',()=>put('cue',o))};
 $('aju').onclick=e=>{const b=e.target.closest('button');if(!b)return;const P=plan(),w=[...D.cue].filter(o=>o.p).sort((a,b)=>a.fecha<b.fecha?1:-1)[0]?.p||P.w;put('aj',{...P,w,aj:(P.aj||0)+ +b.dataset.d,ajF:hoy(),ts:Date.now()});toast('Plan ajustado',()=>put('aj',P))};
 
