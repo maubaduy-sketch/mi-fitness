@@ -96,7 +96,7 @@ textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:1
 .dos>.panel+.panel{margin-top:14px}@media(min-width:860px){.dos>.panel+.panel{margin-top:0}}
 .mac{display:grid;gap:12px}.mac>div{display:grid;gap:5px}.mac span{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .nav2{display:flex;align-items:center;justify-content:space-between;gap:8px}.hero .nav2 button{width:44px;padding:0;font-size:22px}.hero .nav2 button:disabled{opacity:.35}
-#v-comida .panel{margin-top:14px}#cueD form{margin:12px 0}#v-comida input,#v-comida select{text-align:left;padding:8px 14px}
+#cueD form{margin:12px 0}#v-comida input,#v-comida select{text-align:left;padding:8px 14px}
 select{min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--solid);color:var(--ink);font:inherit;font-size:16px;width:100%}
 .d2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.d4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .mom{display:grid;grid-template-columns:repeat(4,auto);gap:4px}.mom button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--solid);color:var(--ink);font:inherit;font-size:14px;padding:0 6px}.mom button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -105,14 +105,13 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 .reg{display:grid;gap:8px}.reg>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border-radius:14px;padding:8px 8px 8px 14px}.reg small{display:block;color:var(--mute);font-size:14px}.reg b{font-weight:500}
 .ct{display:flex;align-items:center}.ct button,.qx{width:44px;height:44px;border:0;background:transparent;color:var(--blueT);font-size:20px}.ct output{min-width:2.2em;text-align:center;font-size:15px}
 .reg h3,.ali h3{font-size:16px;margin-top:6px}
-#v-comida details.panel>summary{cursor:pointer;font-size:19px;font-weight:500;min-height:28px}
 .pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.pl b{display:block;font-size:22px;font-weight:400}.pl span{font-size:13px;color:var(--mute)}
 #pesoG svg{display:block;width:100%;height:150px}#pesoG text{font-size:13px;fill:var(--mute)}
 #v-calendario{--cm:#2F6FDB}#v-calendario[data-t=correr]{--cm:#197a4d}#v-calendario[data-t=comida]{--cm:#a8480c}#v-correr .hero{background:#197a4d}
 #v-calendario .hero,.cua .si,.mini i.si,#v-calendario .mom button[aria-pressed=true]{background:var(--cm)!important}#v-calendario .mom{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}#v-calendario .mom button[aria-pressed=true]{border-color:var(--cm)}
 .cua .no{box-shadow:inset 0 0 0 2px var(--line)}
 .sino{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sino button{min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--solid);color:var(--ink);font:inherit}.sino button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#v-correr .panel{margin-top:14px}#v-correr input{text-align:left;padding:8px 14px}
+#v-correr input{text-align:left;padding:8px 14px}
 #v-calendario[data-t=papas]{--cm:#6b3fa0}#v-calendario #tipos{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sino.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.sino button:disabled{opacity:.45}
 .cua .li{background:color-mix(in srgb,var(--cm) 55%,var(--solid))!important}
@@ -147,21 +146,47 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 .wrapd{touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}.pist{display:block;overflow:hidden}.pist>section{display:none;height:100%;padding-bottom:calc(40px + env(safe-area-inset-bottom));align-content:center;gap:14px}.pist>section.on{display:grid}
 .wrapd .sal{position:absolute;opacity:0;pointer-events:none;bottom:0;left:0}.wrapd .sal:focus-visible{opacity:1}
 .men{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.men .hint{margin-left:4px}.men .fila>*{flex:0 1 auto}.men button:disabled{opacity:.6}
+/* pantallas compactas: la primera pantalla llega justo hasta la barra */
+.pan{display:flex;flex-direction:column;gap:10px;min-height:calc(100dvh - 24px - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-width:560px;margin:0 auto 14px}
+.pan .hero,#v-pulso .hero{padding:12px 16px;gap:8px;border-radius:20px}.pan .panel,.lis{padding:10px 14px;border-radius:20px;gap:8px;margin:0!important}.pan .crece{flex:1 0 auto}#cards>.none{padding:12px 4px;font-size:16px}.ej{scroll-margin:24px 0 90px}
+.lis,#v-inicio .cta,#v-inicio #status{max-width:560px;margin:0 auto 14px!important}#v-pulso .hero{max-width:560px;margin:auto}#v-pulso .hero h1{font-size:34px;margin:0}
+.pan h3{font-size:17px}.pan input{min-height:44px}.pan .go{min-height:44px}
+#v-inicio .hero .t{flex-wrap:nowrap;align-items:center}#v-inicio .hero h1{font-size:34px;margin:0}#v-inicio .hero p{font-size:14px;line-height:1.3}#v-inicio #cambiar{flex:none;padding:0 14px;font-size:15px}
+#av{display:flex;align-items:center;gap:10px}#av .pr{flex:1}#av p{flex:none}
+#v-inicio .pan:not(:has(.ej)){min-height:0}#hoyF{padding:6px 14px}#wC button{min-height:44px}
+#cards{display:flex;flex-direction:column}#cards>.panel{padding:4px 14px;gap:0;display:flex;flex-direction:column}
+.ej{border-top:1px solid var(--line);flex:1 0 auto;display:grid;align-content:center}.ej:first-child{border-top:0}
+.ej .fi1{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 0;border:0;background:none;text-align:left;font-weight:500}
+.ej .fi1 span{font-weight:400;font-size:15px;color:var(--mute);text-align:right;flex:none;max-width:64%}.ej .fi1 span.vd{color:var(--green);font-weight:600}
+.ej .cue{display:grid;gap:8px;padding:0 0 12px}.ej form{display:grid;gap:8px}.ej .f3{margin:0}.ej .av{font-size:14px;padding:7px 12px}
+.men{padding-top:6px;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}.men p{font-size:14px;line-height:1.35}.men .ghost{padding:0 12px;font-size:14px}.men .hint{font-size:13px}
+#menC{align-content:space-between;gap:6px}#v-comida .pan{gap:8px}#v-comida .pan .panel{padding:8px 14px}#menC>.now{align-items:center}#menC>.now .ghost{font-size:14px;padding:0 12px}
+.enl{border:0;background:none;color:var(--blueT);font-size:14px;padding:10px 8px;margin:-10px 0}
+.pan .nav2 h1{font-size:34px;margin:0}.pan .nav2>div{text-align:center;font-size:14px;line-height:1.3}
+#v-comida .mac{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:13px}#v-comida .mac>p{grid-column:1/-1}
+#conC{grid-template-columns:minmax(0,1fr) auto;align-items:center}#conC p{font-size:14px;line-height:1.35}#conC .ghost{font-size:14px;padding:0 12px}
+.lis{padding:2px 14px;gap:0}.lis>details{border-top:1px solid var(--line)}.lis>details:first-child{border-top:0}.lis>details>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-size:17px;font-weight:500;list-style:none}.lis>details>summary::-webkit-details-marker{display:none}
+.lis>details>summary span{margin-left:auto;font-size:15px;font-weight:400;color:var(--mute)}.lis>details>summary::after{content:'+';font-size:22px;font-weight:400;color:var(--blueT)}.lis>details[open]>summary::after{content:'−'}
+.lis .cuerpo{display:grid;gap:12px;padding-bottom:14px}
+.fe{display:block;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--solid)}.fe:focus-within{outline:2px solid var(--blue)}
+.fe input{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;margin:0;border:0!important;outline:0!important;background:none;min-height:42px}.fe input::-webkit-date-and-time-value{text-align:left;margin:0}
+#v-correr .pan .dosl h1{font-size:32px}#v-correr .pan .hero{gap:2px}#v-correr .crece{align-content:space-evenly}#kForm .go{align-self:end}#v-correr .pl{gap:10px!important}#v-correr .pl span{display:block;line-height:1.3}
 </style>
 </head>
 <body>
 <div class="tapa" aria-hidden="true"></div>
 <main class="wrap">
-<section class="v on" id="v-inicio">
+<section class="v on" id="v-inicio"><div class="pan">
   <header class="hero">
     <div class="t"><div><p id="fecha"></p><h1 id="rut"></h1><p id="mus"></p></div><button id="cambiar" type="button" aria-expanded="false" aria-controls="ops">Cambiar rutina</button></div>
     <div class="ops" id="ops" role="group" aria-label="Elegir rutina" hidden></div>
-    <div id="av"><div class="pr"><i id="prI"></i></div><p id="prT" style="margin-top:8px"></p></div>
+    <div id="av"><div class="pr"><i id="prI"></i></div><p id="prT"></p></div>
   </header>
+  <div id="wC" hidden><button type="button" class="ghost" style="width:100%" data-wrap id="wCt"></button></div>
+  <form id="hoyF" class="panel" autocomplete="off" hidden><div class="fin"><label style="flex:1" for="hP">Tu peso de hoy (kg)</label><input id="hP" type="number" inputmode="decimal" min="30" max="300" step="any" style="width:84px"><button class="ghost">Guardar</button></div></form>
+  <div id="cards" class="crece"></div>
+  </div>
   <p class="hint" id="status">Cargando…</p>
-  <div class="panel" id="wC" style="margin-top:14px" hidden><h3>Tu resumen de la semana</h3><p id="wCt"></p><button type="button" class="go" data-wrap>Ver resumen</button></div>
-  <form id="hoyF" class="panel" autocomplete="off" style="margin-top:14px" hidden><div class="fin"><label style="flex:1" for="hP">Tu peso de hoy (kg), antes de entrenar</label><input id="hP" type="number" inputmode="decimal" min="30" max="300" step="any" style="width:84px"><button class="ghost">Guardar</button></div></form>
-  <div id="cards"></div>
   <details class="cta" id="cta"><summary>Cuenta y respaldo</summary><div class="g">
     <div class="panel"><h3>Tu cuenta</h3>
       <form id="lgF" autocomplete="on"><p>Entra con el mismo correo y contraseña de Mis finanzas. Solo hace falta una vez, con internet.</p>
@@ -183,43 +208,45 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
   <div class="abajo"><div class="panel"><div class="cab"><button type="button" id="aA" aria-label="Año anterior">‹</button><h2 id="aT"></h2><button type="button" id="aS" aria-label="Año siguiente">›</button></div><div class="anio" id="anio"></div></div>
   <button type="button" class="ghost" data-wrap style="width:100%;margin-top:14px">Ver resumen de la semana</button></div>
 </section>
-<section class="v" id="v-comida">
-  <header class="hero"><div class="nav2"><button type="button" id="fA" aria-label="Día anterior">‹</button><p id="fT"></p><button type="button" id="fS" aria-label="Día siguiente">›</button></div>
-    <div><h1 id="fN"></h1><p id="fQ"></p></div><div class="mac" id="mac"></div></header>
+<section class="v" id="v-comida"><div class="pan">
+  <header class="hero"><div class="nav2"><button type="button" id="fA" aria-label="Día anterior">‹</button><div><p id="fT"></p><h1 id="fN"></h1><p id="fQ"></p></div><button type="button" id="fS" aria-label="Día siguiente">›</button></div>
+    <div class="mac" id="mac"></div></header>
   <div class="panel" id="sinP" hidden><h3>Primero, tu plan</h3><p>Llena la calculadora y te digo cuánto comer al día para tu recomposición corporal.</p><button class="go" type="button" id="irP">Calcular mi plan</button></div>
-  <div class="panel" id="conC"></div>
-  <div class="panel" id="metaC" hidden></div>
-  <div class="panel" id="menC"></div>
-  <div class="panel"><div class="fin"><h3>Agregar otra cosa</h3><button type="button" class="qm" data-guia aria-label="Ver cuánto es una porción">?</button></div><div class="mom" id="mom" role="group" aria-label="Momento del día"></div>
-    <label>Buscar<input id="bus" type="search" autocomplete="off" placeholder="Ej. huevo, pollo, tortilla"></label><div class="ali" id="ali"></div>
+  <div class="panel crece" id="menC"></div>
+  <div class="panel" id="conC"></div></div>
+  <div class="panel lis">
+  <details id="agrD"><summary>Agregar otra cosa</summary><div class="cuerpo"><div class="mom" id="mom" role="group" aria-label="Momento del día"></div>
+    <div class="fin"><label style="flex:1">Buscar<input id="bus" type="search" autocomplete="off" placeholder="Ej. huevo, pollo, tortilla"></label><button type="button" class="qm" style="align-self:end" data-guia aria-label="Ver cuánto es una porción">?</button></div><div class="ali" id="ali"></div>
     <details id="nueD"><summary style="min-height:44px;display:flex;align-items:center;color:var(--blueT);cursor:pointer">Agregar algo que no está</summary>
       <form id="nueF" autocomplete="off" style="display:grid;gap:10px"><div class="d2"><label>Nombre<input id="nN" maxlength="60" required></label><label>Porción<input id="nP" maxlength="40" placeholder="1 plato"></label></div>
-      <div class="d4"><label>Kcal<input id="nK" type="number" inputmode="decimal" min="0" max="5000" step="any" required></label><label>Proteína<input id="nPr" type="number" inputmode="decimal" min="0" max="400" step="any" required></label><label>Carbos<input id="nC" type="number" inputmode="decimal" min="0" max="900" step="any"></label><label>Grasa<input id="nG" type="number" inputmode="decimal" min="0" max="400" step="any"></label></div><button class="go">Guardar y agregar</button></form></details></div>
-  <div class="panel"><div class="fin"><h3>Lo que comiste</h3><button type="button" class="qm" data-guia aria-label="Ver cuánto es una porción">?</button></div><div class="reg" id="regC"></div><button class="ghost" type="button" id="ayer">Copiar lo del día anterior</button></div>
-  <details class="panel" id="planD"><summary>Mi plan</summary><div id="planR"></div>
+      <div class="d4"><label>Kcal<input id="nK" type="number" inputmode="decimal" min="0" max="5000" step="any" required></label><label>Proteína<input id="nPr" type="number" inputmode="decimal" min="0" max="400" step="any" required></label><label>Carbos<input id="nC" type="number" inputmode="decimal" min="0" max="900" step="any"></label><label>Grasa<input id="nG" type="number" inputmode="decimal" min="0" max="400" step="any"></label></div><button class="go">Guardar y agregar</button></form></details></div></details>
+  <details id="regD"><summary>Lo que comiste<span id="regB"></span></summary><div class="cuerpo"><div class="reg" id="regC"></div><button class="ghost" type="button" id="ayer">Copiar lo del día anterior</button></div></details>
+  <details id="metaF" hidden><summary>Mi meta<span id="metaB"></span></summary><div class="cuerpo" id="metaC"></div></details>
+  <details id="planD"><summary>Mi plan</summary><div id="planR"></div>
     <form id="planF" autocomplete="off" style="display:grid;gap:12px">
       <div class="d2"><label>Sexo<select id="pS"><option value="h">Hombre</option><option value="m">Mujer</option></select></label><label>Edad<input id="pE" type="number" inputmode="numeric" min="12" max="90" required></label></div>
       <div class="d2"><label>Estatura (cm)<input id="pT" type="number" inputmode="numeric" min="120" max="230" required></label><label>Peso (kg)<input id="pW" type="number" inputmode="decimal" min="30" max="300" step="any" required></label></div>
       <label>¿Cómo es tu día, además del gym?<select id="pA"><option value="1.4">Casi todo sentado</option><option value="1.55">Camino bastante o estoy de pie</option><option value="1.7">Trabajo físico pesado</option></select></label>
       <p class="hint">El porcentaje es tu grasa corporal aproximada.</p><label>¿Cómo te ves hoy?<select id="pG"></select></label><label>¿Cómo te quieres ver?<select id="pM"></select></label>
       <label>Objetivo<select id="pO"><option value="recomp">Recomposición: bajar grasa y ganar músculo</option><option value="bajar">Bajar grasa más rápido</option><option value="subir">Subir músculo, aunque suba algo de grasa</option></select></label>
-      <label>¿Para cuándo?<input id="pF" type="date" required></label>
+      <label>¿Para cuándo?<span class="fe"><input id="pF" type="date" required></span></label>
       <button class="go">Calcular</button><p class="hint">Es una estimación, no una consulta. Si tienes alguna enfermedad, tomas medicamento o has tenido problemas con la comida, ve primero con un nutriólogo.</p></form></details>
-  <details class="panel" id="cueD"><summary>Mi cuerpo</summary><p class="hint">Pésate en el gym 2 o 3 veces por semana: siempre en la misma báscula y antes de entrenar. También puedes anotarlo en Inicio.</p>
+  <details id="cueD"><summary>Mi cuerpo</summary><p class="hint">Pésate en el gym 2 o 3 veces por semana: siempre en la misma báscula y antes de entrenar. También puedes anotarlo en Gym.</p>
     <form id="cueF" autocomplete="off"><div class="d2" style="margin-bottom:10px"><label>Peso de hoy (kg)<input id="cP" type="number" inputmode="decimal" min="30" max="300" step="any" required></label><button class="go" style="align-self:end">Guardar</button></div></form>
     <div id="aju"></div><div id="pesoG"></div><div class="reg" id="cueL"></div></details>
-  <div class="panel" id="paC"></div>
+  <details id="paD"><summary>Sin papas<span id="paB"></span></summary><div class="cuerpo" id="paC"></div></details>
+  </div>
 </section>
 <section class="v" id="v-pulso"><header class="hero"><h1>Pulso</h1><p>Esta página todavía no existe. Aquí irán los datos de tu banda: sueño, pulso y recuperación.</p></header></section>
-<section class="v" id="v-correr">
+<section class="v" id="v-correr"><div class="pan">
   <header class="hero"><p>Esta semana</p><div class="dosl"><h1 id="kH"></h1><h1 id="kS"></h1></div></header>
-  <form class="panel" id="kForm" autocomplete="off"><h3>Anotar carrera</h3>
+  <form class="panel crece" id="kForm" autocomplete="off"><h3>Anotar carrera</h3>
     <div class="d2"><label>Kilómetros<input id="kK" type="number" inputmode="decimal" min="0.1" max="100" step="any" required></label><label>Minutos<input id="kM" type="number" inputmode="decimal" min="1" max="1000" step="any" required></label></div>
-    <label>Fecha<input id="kF" type="date"></label>
-    <button class="go">Guardar carrera</button><p class="hint" id="kP">Copia la distancia y el tiempo que te da Strava.</p></form>
-  <div class="panel" id="kA" hidden></div>
-  <div class="panel"><h3>Tus números</h3><div class="pl" id="kN" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"></div></div>
-  <div class="panel"><h3>Tus carreras</h3><div class="reg" id="kL"></div></div>
+    <div class="d2"><label>Fecha<span class="fe"><input id="kF" type="date"></span></label><button class="go">Guardar</button></div>
+    <p class="hint" id="kP">Copia la distancia y el tiempo que te da Strava.</p></form>
+  <div class="panel crece"><h3>Tus números</h3><div class="pl" id="kN" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div>
+  <div class="panel" id="kA" hidden></div></div>
+  <div class="panel lis" style="padding:12px 14px;gap:8px"><h3>Tus carreras</h3><div class="reg" id="kL"></div></div>
 </section>
 </main>
 <dialog class="wrapd" id="wrap" aria-label="Resumen de la semana"><div class="pist" id="wP" tabindex="0"></div><div class="pasos" id="wI" aria-hidden="true"></div><button type="button" class="ghost sal" id="wX">Cerrar resumen</button></dialog>
@@ -234,7 +261,7 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 <nav class="nav" aria-label="Páginas"><div>
   <a href="#pulso"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>Pulso</a>
   <a href="#comida"><svg viewBox="0 0 24 24"><path d="M7 3v7a2.5 2.5 0 005 0V3M9.5 3v18M17 21v-7h-2.500c0-6 1-9.500 2.500-11z"/></svg>Comida</a>
-  <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M2 12h20M6 6v12M18 6v12M3 9v6M21 9v6"/></svg>Inicio</a>
+  <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M2 12h20M6 6v12M18 6v12M3 9v6M21 9v6"/></svg>Gym</a>
   <a href="#correr"><svg viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="M5 9l4-2.500 4 1-2.500 6 4 3V22M10.500 13.500L8 18H4M13 7.500l2.500 3H19"/></svg>Correr</a>
   <a href="#calendario"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.500V6M16 2.500V6M8 15l2.500 2.500L16 13"/></svg>Calendario</a>
 </div></nav>
@@ -365,7 +392,7 @@ function vista(e){
 const enU=(e,w,u)=>e.ambas?w:conv(w,u,e.u);
 
 /* ---------- home ---------- */
-let dr=ls('borr')||{},sucio=false,abre=false,undoF=null,toT,ed=new Set(),dibujado='',elegida=null,elF='',segI;
+let dr=ls('borr')||{},sucio=false,abre=false,undoF=null,toT,ed=new Set(),abE=null,dibujado='',elegida=null,elF='',segI;
 const lista=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+(/^[iíIÍ]/.test(l.at(-1))?' e ':' y ')+l.at(-1);
 const toca=()=>SEMANA[new Date().getDay()];
 const rutina=()=>{const c=elegida&&elF===hoy()?{f:elF,r:elegida}:ls('rutina');return c&&c.f===hoy()&&RU[c.r]?c.r:toca()};
@@ -389,19 +416,19 @@ function rindio(e,r){
 function tarjeta(e){
   const id=esc(e.id),k=e.id+'|'+hoy(),ya=regHoy(e),c={...calc(e)},u=esc(e.u),av=t=>`<p class="av ${c.est}"><b>${t}${c.tit||EST[c.est]}.</b> ${esc(c.txt)}</p>`;
   if(una(e)&&c.est==='confirma')c.txt='Llegaste al tope en una serie. Confírmalo el día que hagas dos sets y subes.';
-  if(ya&&!ed.has(e.id))return`<article class="panel" data-id="${id}"><div class="fin"><h3>${esc(e.nombre)} ✓</h3><button type="button" class="ghost" data-a="ed">Editar</button></div>
-    <div class="now"><span class="hint">Hoy</span><b>${linea(e,ya)}</b></div>${drop(ya,'Drop set')}<p>${esc(rindio(e,ya))}</p>${av('Próxima vez: ')}</article>`;
-  const p=previo(e)||e.otra,sola=una(e),d=dr[k]||{},v=(n,x)=>esc(d[n]??x??'');
-  return`<article class="panel" data-id="${id}"><h3>${esc(e.nombre)}</h3>
-    <div class="now"><span class="hint">Actual</span><b>${p?linea(e,p):'Sin registro'}</b></div>${drop(p,'Último drop set')}
+  const p=previo(e)||e.otra,sola=una(e),d=dr[k]||{},v=(n,x)=>esc(d[n]??x??''),ab=abE===e.id,med=Object.keys(d).some(n=>n[0]==='r'&&d[n]!==''),
+    fila=`<button type="button" class="fi1" data-a="abre" aria-expanded="${ab}">${esc(e.nombre)}<span class="${ya||(!med&&c.est==='sube')?'vd':''}">${med?'Sin guardar':ya?'✓ '+linea(e,ya):c.est==='sube'?`Sube a ${fn(c.w)} ${u}`:p?linea(e,p):'Sin registro'}</span></button>`;
+  if(!ab)return`<article class="ej" data-id="${id}">${fila}</article>`;
+  if(ya&&!ed.has(e.id))return`<article class="ej" data-id="${id}">${fila}<div class="cue">${drop(ya,'Drop set')}<p>${esc(rindio(e,ya))}</p>${av('Próxima vez: ')}<button type="button" class="ghost" data-a="ed">Editar</button></div></article>`;
+  return`<article class="ej" data-id="${id}">${fila}<div class="cue">${c.est==='sube'&&p?`<p class="hint">Última vez: ${linea(e,p)}</p>`:''}${drop(p,'Último drop set')}
     ${ya?'':av('')}${e.nota?`<p class="hint">${esc(e.nota)}</p>`:''}${explica(e)}${sola?'<p class="hint">Hoy solo una serie al fallo.</p>':''}
     ${e.uq||e.ambas?`<div class="uq"><span>${e.ambas?'La máquina de hoy está en':'¿Lo mides en kg o lb?'}</span>${['kg','lb'].map(x=>`<button type="button" data-a="u" data-u="${x}" aria-pressed="${e.u===x}">${x}</button>`).join('')}</div>`:''}
-    <form data-k="${esc(k)}" autocomplete="off">${combo(e)?`<div style="margin-bottom:12px"><label>Peso (${u})<input id="w-${id}" name="w" type="number" inputmode="decimal" min="0" step="any" value="${v('w',ya?r1d(enU(e,ya.w,ya.u)):c.w)}"></label></div>${[1,2].map(n=>`<p class="hint" style="margin-bottom:5px">Set ${n}</p><div class="f3">${e.esq.pasos.map((m,i)=>`<label>${esc(e.esq.nombres?.[i]||'Agarre '+(i+1))}<input id="${n===1?'a':'b'}-${id}${i||''}" name="r${n}_${i}" type="number" inputmode="numeric" min="0" max="100" placeholder="${+m}" aria-label="Set ${n}, ${esc(e.esq.nombres?.[i]||'agarre '+(i+1))}" value="${v('r'+n+'_'+i,ya?.['p'+n]?.[i])}"></label>`).join('')}</div>`).join('')}`:`<div class="f3"${sola?' style="grid-template-columns:repeat(2,minmax(0,1fr))"':''}>
+    <form data-k="${esc(k)}" autocomplete="off">${combo(e)?`<div><label>Peso (${u})<input id="w-${id}" name="w" type="number" inputmode="decimal" min="0" step="any" value="${v('w',ya?r1d(enU(e,ya.w,ya.u)):c.w)}"></label></div>${[1,2].map(n=>`<p class="hint">Set ${n}</p><div class="f3">${e.esq.pasos.map((m,i)=>`<label>${esc(e.esq.nombres?.[i]||'Agarre '+(i+1))}<input id="${n===1?'a':'b'}-${id}${i||''}" name="r${n}_${i}" type="number" inputmode="numeric" min="0" max="100" placeholder="${+m}" aria-label="Set ${n}, ${esc(e.esq.nombres?.[i]||'agarre '+(i+1))}" value="${v('r'+n+'_'+i,ya?.['p'+n]?.[i])}"></label>`).join('')}</div>`).join('')}`:`<div class="f3"${sola?' style="grid-template-columns:repeat(2,minmax(0,1fr))"':''}>
       <label>Peso (${u})<input id="w-${id}" name="w" type="number" inputmode="decimal" min="0" step="any" value="${v('w',ya?r1d(enU(e,ya.w,ya.u)):c.w)}"></label>
       <label>${esc3(e)?'Fallo set 1':'Set 1'}<input id="a-${id}" name="r1" type="number" inputmode="numeric" min="0" max="100" placeholder="reps" value="${v('r1',ya?.r1)}"></label>
       ${sola?'':`<label>${esc3(e)?'Fallo set 2':'Set 2'}<input id="b-${id}" name="r2" type="number" inputmode="numeric" min="0" max="100" placeholder="reps" value="${v('r2',ya?.r2)}"></label>`}</div>`}
-      ${DROP.includes(e.grupo)?`<p class="hint" style="margin-bottom:5px">Drop set: baja el peso sin descansar y vuelve al fallo</p><div class="f3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label>Peso (${u})<input id="dw-${id}" name="dw" type="number" inputmode="decimal" min="0" step="any" value="${v('dw',ya?.dr!=null?r1d(enU(e,ya.dw,ya.u)):baja20(e,num(d.w)??(ya?enU(e,ya.w,ya.u):c.w)))}"></label><label>Reps<input id="dr-${id}" name="dr" type="number" inputmode="numeric" min="0" max="100" placeholder="reps" value="${v('dr',ya?.dr)}"></label></div>`:''}
-      <button class="go">Guardar</button></form></article>`;
+      ${DROP.includes(e.grupo)?`<div class="f3"><p class="hint" style="align-self:center;line-height:1.25">Drop set, sin descansar</p><label>Peso (${u})<input id="dw-${id}" name="dw" type="number" inputmode="decimal" min="0" step="any" value="${v('dw',ya?.dr!=null?r1d(enU(e,ya.dw,ya.u)):baja20(e,num(d.w)??(ya?enU(e,ya.w,ya.u):c.w)))}"></label><label>Reps<input id="dr-${id}" name="dr" type="number" inputmode="numeric" min="0" max="100" placeholder="reps" value="${v('dr',ya?.dr)}"></label></div>`:''}
+      <button class="go">Guardar</button></form></div></article>`;
 }
 function pinta(){
   if(pagina()==='calendario')pintaCal();
@@ -412,14 +439,14 @@ function pinta(){
   $('rut').textContent=r;$('mus').textContent=gs.length?lista(gs.map((g,i)=>i?g.toLowerCase():g)):'Hoy no toca gym';
   $('ops').hidden=!abre;$('cambiar').setAttribute('aria-expanded',abre);
   if(!$('ops').contains(document.activeElement)||!abre)$('ops').innerHTML=Object.keys(RU).map(x=>`<button type="button" data-r="${x}" aria-pressed="${x===r}">${x}</button>`).join('');
-  $('av').hidden=!es.length;$('prI').style.width=(es.length?n/es.length*100:0)+'%';$('prT').textContent=`${n} de ${es.length} ejercicios hechos`;
+  $('av').hidden=!es.length;$('prI').style.width=(es.length?n/es.length*100:0)+'%';$('prT').textContent=`${n} de ${es.length} hechos`;
   const f=document.activeElement;
   if(dibujado===r+hoy()&&$('cards').contains(f)&&f.tagName==='INPUT'){sucio=true;return}
   sucio=false;dibujado=r+hoy();
-  {const w=d.getDay();$('wC').hidden=!(w===0||w===1)||!hayS(lunesW());$('wCt').textContent=w===0?'Así te fue de lunes a hoy.':'Así cerraste la semana pasada.'}
+  {const w=d.getDay();$('wC').hidden=!(w===0||w===1)||!hayS(lunesW());$('wCt').textContent=w===0?'Ver resumen de tu semana':'Ver resumen de la semana pasada'}
   $('hoyF').hidden=!gs.length||!D.ej.length||D.cue.some(o=>o.fecha===hoy()&&o.p);
   const man=SEMANA[(d.getDay()+1)%7];
-  $('cards').innerHTML=gs.length?gs.map(g=>{const l=es.filter(e=>e.grupo===g);return l.length?`<section><h2>${g}</h2><div class="g">${l.map(e=>tarjeta(vista(e))).join('')}</div></section>`:''}).join('')||`<p class="none">${D.ej.length?'No hay ejercicios para esta rutina.':'Aún no están tus ejercicios. Abre “Cuenta y respaldo” aquí abajo: entra a tu cuenta y pega tu respaldo.'}</p>`
+  $('cards').innerHTML=gs.length?(es.length?`<div class="panel crece">${gs.flatMap(g=>es.filter(e=>e.grupo===g)).map(e=>tarjeta(vista(e))).join('')}</div>`:'')||`<p class="none">${D.ej.length?'No hay ejercicios para esta rutina.':'Aún no están tus ejercicios. Abre “Cuenta y respaldo” aquí abajo: entra a tu cuenta y pega tu respaldo.'}</p>`
     :`<p class="none">Descansa. ${man==='Descanso'?'Mañana también es día libre.':`Mañana toca ${man}: ${lista(RU[man]).toLowerCase()}.`} ${new Set(D.cor.filter(o=>o.fecha>=ymd(lunes(d))).map(o=>o.fecha)).size<2?'Buen día para salir a correr. ':''}Si vas a entrenar hoy, toca “Cambiar rutina”.</p>`;
 }
 $('cambiar').onclick=()=>{abre=!abre;pinta()};
@@ -428,6 +455,7 @@ $('cards').addEventListener('input',e=>{const f=e.target.closest('form');if(!f)r
   const x=f.elements.dw;if(e.target.name==='w'&&x&&dr[f.dataset.k].dw==null){const j=D.ej.find(q=>q.id===f.closest('article').dataset.id);x.value=baja20(vista(j),num(e.target.value))}});
 $('cards').addEventListener('focusout',()=>setTimeout(()=>{if(sucio&&!$('cards').contains(document.activeElement))pinta()},250));
 $('cards').onclick=ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const e=D.ej.find(x=>x.id===b.closest('article').dataset.id);
+  if(b.dataset.a==='abre'){abE=abE===e.id?null:e.id;ed.delete(e.id);document.activeElement?.blur?.();pinta();[...document.querySelectorAll('.ej')].find(x=>x.dataset.id===e.id)?.scrollIntoView({block:'nearest'});return}
   if(b.dataset.a==='seg'){const fin=Date.now()+b.dataset.s*1000;clearInterval(segI);const t=()=>{const s=Math.ceil((fin-Date.now())/1000),x=[...document.querySelectorAll('[data-a=seg]')].find(q=>q.closest('article').dataset.id===e.id);if(x)x.textContent=s>0?s+' s':'¡Sigue! Otro descanso';if(s<=0)clearInterval(segI)};segI=setInterval(t,200);t();return}
   if(b.dataset.a==='ed'){ed.add(e.id);pinta();$('a-'+e.id)?.focus()}
   else if(e.ambas){const k=e.id+'|'+hoy();(dr[k]=dr[k]||{}).u=b.dataset.u;ls('borr',dr);b.blur();pinta()}
@@ -445,7 +473,7 @@ $('cards').addEventListener('submit',ev=>{
   const dR=num(f.elements.dr?.value),dW=num(f.elements.dw?.value);
   if(dR!=null){if(dW==null){f.elements.dw.focus();return toast('Falta el peso del drop set')}px={...px,dw:dW,dr:Math.round(dR)}}
   const u=vista(e).u,id=e.id+'-'+hoy(),old=D.reg.find(r=>r.id===id);
-  document.activeElement?.blur?.();delete dr[f.dataset.k];ls('borr',dr);ed.delete(e.id);
+  document.activeElement?.blur?.();delete dr[f.dataset.k];ls('borr',dr);ed.delete(e.id);abE=null;
   if(e.uq)put('ej',{...e,uq:false});
   put('reg',{id,ex:e.id,fecha:hoy(),w,u,r1:Math.round(a),r2:b==null?null:Math.round(b),...px,ts:Date.now()});
   toast('Guardado: '+e.nombre,()=>{old?put('reg',old):del('reg',id);if(e.uq)put('ej',e)});
@@ -510,7 +538,7 @@ function pintaDia(F){
 }
 // v: 1 cumplió, 0 no; l: usó una de sus 2 comidas libres de la semana (cuenta como cumplido)
 const libres=f=>{const a=ymd(lunes(dt(f))),b=ymd(mas(lunes(dt(f)),6));return D.dc.filter(o=>o.l&&o.fecha>=a&&o.fecha<=b&&o.fecha!==f).length};
-const botLibre=f=>{const l=D.dc.find(x=>x.fecha===f)?.l,q=2-libres(f);return f>hoy()?'':`<button type="button" class="ghost" data-libre ${!l&&q<1?'disabled':''}>${l?'Quitar comida libre':q<1?'Ya usaste tus 2 comidas libres':`Usar comida libre (te ${q===1?'queda 1':'quedan 2'})`}</button>`};
+const botLibre=(f,c)=>{const l=D.dc.find(x=>x.fecha===f)?.l,q=2-libres(f);return f>hoy()?'':`<button type="button" class="ghost" data-libre ${!l&&q<1?'disabled':''}>${c?(l?'Quitar libre':q<1?'Sin comidas libres':`Comida libre (${q})`):l?'Quitar comida libre':q<1?'Ya usaste tus 2 comidas libres':`Usar comida libre (te ${q===1?'queda 1':'quedan 2'})`}</button>`};
 const libre=f=>{const id='dc-'+f,old=D.dc.find(o=>o.id===id);if(!old?.l&&libres(f)>1)return;if(old?.l)del('dc',id);else put('dc',{id,fecha:f,v:1,l:1,ts:Date.now()});toast(old?.l?'Comida libre devuelta':'Comida libre usada. El resto del día, normal',()=>old?put('dc',old):del('dc',id))};
 /* La app decide si el día se cumplió: calorías entre 75% y 110% del plan y al menos 80% de la proteína.
    Se cierra al anotar la cena o cuando el día termina. Cada registro guarda la meta de ese momento (mt) para que cambiar el plan no altere el pasado. */
@@ -518,14 +546,14 @@ const extraK=(f,P)=>{const km=D.cor.filter(o=>o.fecha===f).reduce((a,o)=>a+o.km,
 function evalDia(f){
   const l=delDia(f),x=D.dc.find(o=>o.fecha===f),P=plan();
   if(x?.l)return{v:1,l:1,h:'Día con comida libre',t:'Usaste una comida libre: el día cuenta como cumplido.'};
-  if(!l.length)return x?.v===1?{v:1,h:'Día cumplido',t:'Lo marcaste como cumplido.'}:{v:null,h:f===hoy()?'Tu día':'Sin anotar',t:f===hoy()?'Anota lo que vas comiendo y al final del día te digo si cumpliste.':'No anotaste comida este día.'};
+  if(!l.length)return x?.v===1?{v:1,h:'Día cumplido',t:'Lo marcaste como cumplido.'}:{v:null,h:f===hoy()?'Tu día':'Sin anotar',t:f===hoy()?'Anota tus comidas y te digo si cumpliste.':'No anotaste comida este día.'};
   const m=[...l].reverse().find(o=>o.mt)?.mt||(P?(r=>[r.k,r.p])(calculaPlan(P)):null);
   if(!m)return{v:null,h:'Falta tu plan',t:'Llena Mi plan para saber si cumpliste.'};
   const t=suma(l),k=m[0]+extraK(f,P),p=m[1],fp=p-t.p;
   if(f===hoy()&&!l.some(o=>o.m==='Cena'))return{v:null,h:'Vas en camino',t:t.k>k*1.1?`Ya te pasaste por ${n0(t.k-k)} kcal. Que tu cena sea ligera y con proteína.`:`Te quedan ${n0(Math.max(0,k-t.k))} kcal y ${n0(Math.max(0,fp))} g de proteína. Al anotar tu cena te digo si cumpliste.`};
   if(t.k>k*1.1)return{v:0,h:'Hoy no se logró'.replace('Hoy',f===hoy()?'Hoy':'Ese día'),t:`Quedaste ${n0(t.k-k)} kcal arriba. Mañana sigues normal, sin castigarte.`};
   if(t.k<k*.75)return{v:0,h:'Quedó muy bajo',t:`Anotaste solo ${n0(t.k)} de ${n0(k)} kcal. Si faltó algo, agrégalo; si no, come un poco más: también necesitas energía para ganar músculo.`};
-  if(t.p<p*.8)return{v:0,h:'Faltó proteína',t:`De calorías bien, pero faltaron ${n0(fp)} g de proteína. Un yogur griego o 2 huevos ayudan.`};
+  if(t.p<p*.8)return{v:0,h:'Faltó proteína',t:`De calorías bien, pero faltaron ${n0(fp)} g de proteína. 2 huevos o más pollo ayudan.`};
   return{v:1,h:'Día cumplido',t:`${n0(t.k)} de ${n0(k)} kcal y ${n0(t.p)} de ${n0(p)} g de proteína.`};
 }
 $('tipos').onclick=e=>{const b=e.target.closest('button');if(b){tipo=b.dataset.t;selD=null;pintaCal()}};
@@ -548,10 +576,10 @@ function pintaCor(){
   if(!kEd&&document.activeElement!==$('kF'))$('kF').value=h;
   const u=l[0],p=l[1],A=$('kA');A.hidden=!u;
   if(u){const d=p?Math.round(seg(p)-seg(u)):0;
-    A.innerHTML=`<h3>Tu última carrera</h3><div class="now"><b>${fn(u.km)} km</b><span>${ritmo(u)} por km</span></div>`+(p?`<p>${Math.abs(d)<3?'Mismo ritmo que la anterior':d>0?`${mmss(d)} por km más rápido que la anterior`:`${mmss(-d)} por km más tranquilo que la anterior`}${u.km>p.km?` y ${fn(u.km-p.km)} km más`:''}.</p>`:'')+
-    `<p class="av">La próxima, puedes hacer hasta ${fn((Math.min(u.km*1.1,u.km+.5)).toFixed(1))} km si te sientes bien.</p>`}
+    A.innerHTML=`<div class="now"><h3>Tu última carrera</h3><span>${fn(u.km)} km · ${ritmo(u)} por km</span></div>`+(p?`<p class="hint">${Math.abs(d)<3?'Mismo ritmo que la anterior':d>0?`${mmss(d)} por km más rápido que la anterior`:`${mmss(-d)} por km más tranquilo que la anterior`}${u.km>p.km?` y ${fn(u.km-p.km)} km más`:''}.</p>`:'')+
+    `<p class="hint">La próxima, puedes hacer hasta ${fn((Math.min(u.km*1.1,u.km+.5)).toFixed(1))} km si te sientes bien.</p>`}
   const mes=l.filter(o=>o.fecha.startsWith(h.slice(0,7))),an=l.filter(o=>o.fecha.startsWith(h.slice(0,4))),lar=l.length?Math.max(...l.map(o=>o.km)):0,rp=l.filter(o=>o.km>=3).sort((a,b)=>seg(a)-seg(b))[0];
-  $('kN').innerHTML=[[fn(km(mes))+' km','este mes'],[fn(km(an))+' km','este año'],[lar?fn(lar)+' km':'–','la más larga'],[rp?ritmo(rp):'–','mejor ritmo (3 km o más)']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  $('kN').innerHTML=[[fn(km(mes))+' km','este mes'],[fn(km(an))+' km','este año'],[lar?fn(lar)+' km':'–','la más larga'],[rp?ritmo(rp):'–','mejor ritmo por km']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
   $('kL').innerHTML=l.slice(0,40).map(o=>`<div><span><b>${fn(o.km)} km · ${fn(o.min)} min</b><small>${corta(o.fecha)} · ${ritmo(o)} por km</small></span><button type="button" class="qx" data-id="${esc(o.id)}" aria-label="Borrar">✕</button></div>`).join('')||'<p class="hint">Aquí van a salir tus carreras. Para empezar: 25 a 30 minutos, a un ritmo en el que puedas platicar.</p>';
 }
 $('kF').onchange=()=>kEd=!!$('kF').value&&$('kF').value!==hoy();
@@ -573,11 +601,11 @@ const MOM=['Desayuno','Comida','Cena','Snack'],plan=()=>D.aj.find(o=>o.id==='pla
 let fCom=null,mom=null;const fecC=()=>fCom||hoy(),momA=()=>{const h=new Date().getHours();return mom||(h<12?'Desayuno':h<18?'Comida':'Cena')};
 // semana de comidas: [texto, [[alimento, porciones]]]
 const DES=[['2 huevos enteros, ½ taza de claras y 3 rebanadas de jamón',[['Huevo con jamón y claras',1]]],['2 huevos enteros, ½ taza de claras y 1 salchicha de pavo',[['Huevo con salchicha y claras',1]]],['2 burritas: en cada una, 1 tortilla de harina, 2 rebanadas de jamón y 1 de manchego',[['Burritas con doble jamón',1]]]];
-const pol=n=>[`Pollo a la plancha: 2 porciones (toda tu mano, un dedo de grueso)`+(n?`. Arroz: ${n} cucharadas`:', sin arroz'),[['Pechuga de pollo',2],...(n?[['Arroz',n/6]]:[])]],tor=c=>[`Media barra de ${c}: 1 porción de ${c}, 2 rebanadas de manchego, 2 cucharadas de pesto (1 por pan), lechuga y tomate`,[['Chapata de pollo o bistec',1]]],PLA=['1 plátano',[['Plátano',1]]];
+const pol=n=>[`Pollo a la plancha: 2 porciones (toda tu mano, un dedo de grueso)`+(n?`. Arroz: ${n} cucharadas`:', sin arroz'),[['Pechuga de pollo',2],...(n?[['Arroz',n/6]]:[])]],tor=c=>[`Media barra de ${c}: 1 porción, 2 rebanadas de manchego, 2 cucharadas de pesto, lechuga y tomate`,[['Chapata de pollo o bistec',1]]],PLA=['1 plátano',[['Plátano',1]]];
 const SEM=[
   {d:0,Comida:pol(0),Cena:['Texas: cheeseburger con papas y Coca Cero. Usa tu comida libre',[['Cheeseburger de Texas Roadhouse',1]]]},
   {d:1,Comida:pol(3),Cena:tor('pollo'),Snack:PLA},
-  {d:0,Comida:pol(3),Cena:['Media barra de empanizado: 1 porción, 2 rebanadas de manchego, 2 cucharadas de pesto (1 por pan)',[['Chapata de pollo empanizado',1]]]},
+  {d:0,Comida:pol(3),Cena:['Media barra de empanizado: 1 porción, 2 rebanadas de manchego, 2 cucharadas de pesto',[['Chapata de pollo empanizado',1]]]},
   {d:0,Comida:['Res delgadita: 2 porciones (2 filetes como toda tu mano). Arroz: 3 cucharadas',[['Bistec de res',2],['Arroz',.5]]],Cena:tor('bistec'),Snack:PLA},
   {d:0,Comida:[pol(3)[0]+'. Frijol: 4 cucharadas',[...pol(3)[1],['Frijoles de la olla',1]]],Cena:tor('pollo'),Snack:PLA},
   {d:1,Comida:pol(6),Cena:['4 trozos de pizza de pepperoni',[['Pizza de pepperoni, 4 trozos',1]]],Snack:PLA},
@@ -586,8 +614,8 @@ const menu=f=>{const x=SEM[dt(f).getDay()],c=ls('des');return{Desayuno:DES[c&&c.
 const cosas=l=>l.map(([n,q])=>({...AL.find(o=>o.n===n),q}));
 function pintaMenu(f){
   const M=menu(f),t=suma(Object.values(M).flatMap(x=>cosas(x[1])));
-  $('menC').innerHTML=`<div class="now"><h3>${f===hoy()?'Hoy te toca':'Te tocaba'}</h3><span class="hint">${n0(t.k)} kcal · ${n0(t.p)} g proteína</span></div>`+MOM.filter(m=>M[m]).map(m=>{const x=suma(cosas(M[m][1])),ya=delDia(f).some(o=>o.pl&&o.m===m);
-    return`<div class="men"><div><b>${m}</b> <span class="hint">${n0(x.k)} kcal · ${n0(x.p)} g</span><p>${M[m][0]}</p></div><div class="fila"><button type="button" class="ghost" data-m="${m}" ${ya?'disabled':''}>${ya?'Anotado ✓':'Me lo comí'}</button>${m==='Desayuno'&&!ya?'<button type="button" class="ghost" data-des>Cambiar</button>':''}</div></div>`}).join('')+'<button type="button" class="ghost" data-sem style="width:100%;margin-top:12px">Ver toda la semana</button>';
+  $('menC').innerHTML=`<div class="now"><div><h3>${f===hoy()?'Hoy te toca':'Te tocaba'}</h3><span class="hint">${n0(t.k)} kcal · ${n0(t.p)} g proteína</span></div><button type="button" class="ghost" data-sem>Ver semana</button></div>`+MOM.filter(m=>M[m]).map(m=>{const x=suma(cosas(M[m][1])),ya=delDia(f).some(o=>o.pl&&o.m===m);
+    return`<div class="men"><div><b>${m}</b> <span class="hint">${n0(x.k)} kcal · ${n0(x.p)} g</span><p>${M[m][0]}${m==='Desayuno'&&!ya?'<button type="button" class="enl" data-des>Cambiar</button>':''}</p></div><button type="button" class="ghost" data-m="${m}" ${ya?'disabled':''} aria-label="${m}: ${ya?'anotado':'me lo comí'}">${ya?'Listo ✓':'Lo comí'}</button></div>`}).join('');
 }
 function pintaSem(){
   const P=plan(),r=P&&calculaPlan(P),hd=dt(hoy()).getDay();
@@ -615,18 +643,18 @@ function pintaCom(){
   const f=fecC(),l=delDia(f),t=suma(l),P=plan(),r=P?calculaPlan(P):null,km=D.cor.filter(o=>o.fecha===f).reduce((a,o)=>a+o.km,0),
     ex=r?extraK(f,P):0; // correr gasta cerca de 0.9 kcal por kg y km; se suma la mitad
   if(ex){r.kB=r.k;r.k+=ex;r.c+=Math.round(ex/4)}
-  {const E=evalDia(f);$('conC').innerHTML=`<h3>${E.h}${E.v===1?' ✓':''}</h3><p>${E.t}</p>`+botLibre(f)}
+  {const E=evalDia(f);$('conC').innerHTML=`<div><h3>${E.h}${E.v===1?' ✓':''}</h3><p>${E.t}</p></div>`+botLibre(f,1)}
   {const e=f<A0+'-01-01',c=D.pa.some(o=>o.fecha===f),R=rachaP(),v=D.pa.filter(o=>o.fecha.startsWith(hoy().slice(0,4))).length;
-  $('paC').innerHTML=`<div class="now"><h3>Sin papas</h3><b>${e?'':R.n+(R.n===1?' día':' días')}</b></div>`+(e?'<p>El contador empieza solo el 1 de enero de 2027.</p>':`<p class="hint">Mejor racha: ${R.m} · Anterior: ${R.ant} · Veces este año: ${v}</p><button type="button" class="ghost">${c?'Quitar: no comí papas':(f===hoy()?'Hoy':'Ese día')+' comí papas'}</button>`)}
+  $('paB').textContent=e?'':R.n+(R.n===1?' día':' días');$('paC').innerHTML=(e?'<p>El contador empieza solo el 1 de enero de 2027.</p>':`<p class="hint">Mejor racha: ${R.m} · Anterior: ${R.ant} · Veces este año: ${v}</p><button type="button" class="ghost">${c?'Quitar: no comí papas':(f===hoy()?'Hoy':'Ese día')+' comí papas'}</button>`)}
   $('fT').textContent=f===hoy()?'Hoy':DIAS[dt(f).getDay()]+' '+corta(f);$('fS').disabled=f>=hoy();
   $('sinP').hidden=!!P;
   if(r){const q=r.k-t.k;$('fN').textContent=n0(Math.abs(q))+' kcal';$('fQ').textContent=q>=0?'te quedan':'arriba de tu plan. Un día no arruina nada; mañana sigues normal.'}
   else{$('fN').textContent=n0(t.k)+' kcal';$('fQ').textContent='llevas en el día'}
   const b=(n,v,m,u)=>`<div><span>${n}<span>${n0(v)}${m?' de '+n0(m):''} ${u}</span></span>${m?`<div class="pr"><i style="width:${Math.min(100,v/m*100)}%"></i></div>`:''}</div>`;
-  $('mac').innerHTML=b('Proteína',t.p,r?.p,'g')+b('Calorías',t.k,r?.k,'kcal')+(r?`<p>Carbos ${n0(t.c)} de ${n0(r.c)} g · Grasa ${n0(t.g)} de ${n0(r.g)} g</p>`:'')+(ex?`<p>Hoy corriste ${fn(km)} km: te sumé ${n0(ex)} kcal.</p>`:'');if(ex){r.k=r.kB;r.c-=Math.round(ex/4)}
+  $('mac').innerHTML=b('Proteína',t.p,r?.p,'g')+b('Calorías',t.k,r?.k,'')+(r?`<p>Carbos ${n0(t.c)} de ${n0(r.c)} g · Grasa ${n0(t.g)} de ${n0(r.g)} g</p>`:'')+(ex?`<p>Hoy corriste ${fn(km)} km: te sumé ${n0(ex)} kcal.</p>`:'');if(ex){r.k=r.kB;r.c-=Math.round(ex/4)}
   $('mom').innerHTML=MOM.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===momA()}">${m}</button>`).join('');
   pintaAli();pintaMenu(f);
-  $('regC').innerHTML=l.length?MOM.map(m=>{const x=l.filter(o=>o.m===m);return x.length?`<h3>${m} <small style="display:inline">${n0(suma(x).k)} kcal</small></h3>`+x.map(o=>`<div><span><b>${esc(o.n)}</b><small>${n0(o.k*o.q)} kcal · ${n0(o.p*o.q)} g proteína · ${esc(o.por||'1 porción')}</small></span><span class="ct"><button type="button" data-id="${esc(o.id)}" data-q="-.5" aria-label="${o.q<=.5?'Quitar':'Menos'}">${o.q<=.5?'✕':'−'}</button><output>${fn(o.q)}</output><button type="button" data-id="${esc(o.id)}" data-q=".5" aria-label="Más">+</button></span></div>`).join(''):''}).join(''):'<p class="hint">Nada anotado este día.</p>';
+  $('regB').textContent=l.length?l.length+(l.length===1?' cosa':' cosas'):'';$('regC').innerHTML=l.length?MOM.map(m=>{const x=l.filter(o=>o.m===m);return x.length?`<h3>${m} <small style="display:inline">${n0(suma(x).k)} kcal</small></h3>`+x.map(o=>`<div><span><b>${esc(o.n)}</b><small>${n0(o.k*o.q)} kcal · ${n0(o.p*o.q)} g proteína · ${esc(o.por||'1 porción')}</small></span><span class="ct"><button type="button" data-id="${esc(o.id)}" data-q="-.5" aria-label="${o.q<=.5?'Quitar':'Menos'}">${o.q<=.5?'✕':'−'}</button><output>${fn(o.q)}</output><button type="button" data-id="${esc(o.id)}" data-q=".5" aria-label="Más">+</button></span></div>`).join(''):''}).join(''):'<p class="hint">Nada anotado este día.</p>';
   $('ayer').hidden=!!l.length||!delDia(ymd(mas(dt(f),-1))).length;
   pintaPlan(P,r);pintaMeta(P,r);pintaCue(P,r);
 }
@@ -670,7 +698,7 @@ $('irP').onclick=()=>{$('planD').open=true;$('planD').scrollIntoView({block:'sta
 /* meta con fecha */
 const pesoA=P=>{const l=D.cue.filter(o=>o.p&&dt(hoy())-dt(o.fecha)<=14*864e5).sort((a,b)=>a.fecha<b.fecha?1:-1).slice(0,3);return l.length?l.reduce((s,o)=>s+o.p,0)/l.length:P.w};
 function pintaMeta(P,r){
-  const c=$('metaC');c.hidden=!P;if(!P)return;
+  const c=$('metaC');$('metaF').hidden=!P;if(!P)return;
   const F=P.f||FMETA,d=Math.round((dt(F)-dt(hoy()))/864e5),fx=x=>x.getDate()+' de '+MES[x.getMonth()]+(x.getFullYear()!==dt(F).getFullYear()?' de '+x.getFullYear():''),w=pesoA(P),w0=P.w0??P.w,u=x=>fn(x.toFixed(1)),cam=w-w0;
   let t;
   if(d<=0)t='Llegó tu fecha. Compara tus fotos y tus pesos del gym, y pon una nueva en Mi plan.';
@@ -685,7 +713,7 @@ function pintaMeta(P,r){
     else if(falta/x<=sem)t=`Sí alcanzas: a este ritmo llegarías cerca del ${fx(mas(dt(hoy()),Math.ceil(falta/x*7)))}. Te quedan ${u(falta)} kg de grasa por bajar.`;
     else{const w1=w-x*sem;t=`Vas a avanzar mucho, pero quizá no completo: para esa fecha estarías cerca de ${Math.round((1-lm/w1)*100)}% de grasa, y tu meta es ${P.m}%. No te conviene comer menos para apurarlo, porque perderías músculo.`}
   }
-  c.innerHTML=`<div class="now"><h3>Mi meta: ${fx(dt(F))}</h3><b>${d>0?d+(d===1?' día':' días'):''}</b></div><p>${t}</p>${D.cue.some(o=>o.p)?`<p class="hint">Empezaste en ${u(w0)} kg y vas en ${u(w)} kg${Math.abs(cam)>=.1?` (${cam<0?'−':'+'}${u(Math.abs(cam))})`:''}.</p>`:''}`;
+  $('metaB').textContent=fx(dt(F))+(d>0?` · ${d+(d===1?' día':' días')}`:'');c.innerHTML=`<p>${t}</p>${D.cue.some(o=>o.p)?`<p class="hint">Empezaste en ${u(w0)} kg y vas en ${u(w)} kg${Math.abs(cam)>=.1?` (${cam<0?'−':'+'}${u(Math.abs(cam))})`:''}.</p>`:''}`;
 }
 /* cuerpo */
 function ajuste(P,r){
