@@ -146,6 +146,7 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 /* resumen tipo historia */
 .wrapd{touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}.pist{display:block;overflow:hidden}.pist>section{display:none;height:100%;padding-bottom:calc(40px + env(safe-area-inset-bottom));align-content:center;gap:14px}.pist>section.on{display:grid}
 .wrapd .sal{position:absolute;opacity:0;pointer-events:none;bottom:0;left:0}.wrapd .sal:focus-visible{opacity:1}
+.men{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.men .hint{margin-left:4px}.men .fila>*{flex:0 1 auto}.men button:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -188,7 +189,8 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
   <div class="panel" id="sinP" hidden><h3>Primero, tu plan</h3><p>Llena la calculadora y te digo cuánto comer al día para tu recomposición corporal.</p><button class="go" type="button" id="irP">Calcular mi plan</button></div>
   <div class="panel" id="conC"></div>
   <div class="panel" id="metaC" hidden></div>
-  <div class="panel"><div class="fin"><h3>Agregar comida</h3><button type="button" class="qm" data-guia aria-label="Ver cuánto es una porción">?</button></div><div class="mom" id="mom" role="group" aria-label="Momento del día"></div>
+  <div class="panel" id="menC"></div>
+  <div class="panel"><div class="fin"><h3>Agregar otra cosa</h3><button type="button" class="qm" data-guia aria-label="Ver cuánto es una porción">?</button></div><div class="mom" id="mom" role="group" aria-label="Momento del día"></div>
     <label>Buscar<input id="bus" type="search" autocomplete="off" placeholder="Ej. huevo, pollo, tortilla"></label><div class="ali" id="ali"></div>
     <details id="nueD"><summary style="min-height:44px;display:flex;align-items:center;color:var(--blueT);cursor:pointer">Agregar algo que no está</summary>
       <form id="nueF" autocomplete="off" style="display:grid;gap:10px"><div class="d2"><label>Nombre<input id="nN" maxlength="60" required></label><label>Porción<input id="nP" maxlength="40" placeholder="1 plato"></label></div>
@@ -564,10 +566,28 @@ const AL=[['Huevo','1 pieza',72,6.3,.4,4.8],['Clara de huevo','1 pieza',17,3.6,.
 ['Tortilla de maíz','1 pieza',65,1.7,13.5,.9],['Tortilla de harina','1 mediana',140,3.7,22,4],['Bolillo','1 pieza',190,6.5,37,1.5],['Pan de caja','1 rebanada',75,2.5,13.5,1],['Arroz','6 cucharadas copeteadas',205,4.3,45,.4],['Pasta cocida','1 taza',220,8,43,1.3],['Avena','½ taza en seco (40 g)',152,5.3,27,2.6],['Papa cocida','1 mediana',130,3,30,.2],['Frijoles de la olla','4 cucharadas',115,7.5,20,.5],['Frijoles refritos','4 cucharadas',150,7,19,5],
 ['Plátano','1 pieza',105,1.3,27,.4],['Manzana','1 pieza',95,.5,25,.3],['Naranja','1 pieza',62,1.2,15.4,.2],['Papaya','1 taza',62,.7,15.7,.4],['Ensalada verde','1 taza sin aderezo',20,1.3,3.5,.2],['Verduras cocidas','1 taza',50,2.5,10,.4],['Aguacate','½ pieza',112,1.4,6,10.3],['Cacahuates','30 g',170,7.5,5,14.5],['Almendras','30 g',174,6.3,6.5,15],['Crema de cacahuate','1 cucharada',95,3.6,3.5,8],['Aceite','1 cucharada',119,0,0,13.5],
 ['Taco al pastor','1 pieza',130,8,13,5],['Taco de bistec','1 pieza',140,11,12,5],['Quesadilla de maíz','1 pieza',165,8,14,8.5],['Chilaquiles con pollo','1 plato',600,32,55,28],['Torta de jamón','1 pieza',450,22,50,18],['Hamburguesa sencilla','1 pieza',500,27,40,25],['Pizza','1 rebanada',285,12,36,10.4],['Café con leche','1 taza',75,4,6,4],['Refresco','1 lata',140,0,39,0],['Cerveza','1 lata',153,1.6,12.6,0],
-['Huevo revuelto con jamón','3 huevos y 3 rebanadas',360,32,4,24,1],['Burrita de jamón y queso','1 tortilla de harina',210,10,16,11.5,1],['Pollo empanizado','1 palma, un dedo de grueso',290,28,14,13,1],['Chapata de pollo empanizado','1 chapata o media barra, con queso',660,44,70,23,1],['Chapata de pollo o bistec','1 chapata o media barra, con queso',600,45,52,23,1],['Hamburguesa de pollo búfalo','1 pieza',650,32,58,32],['Papas a la francesa','1 orden mediana',340,4,44,16],['Papas de bolsa','1 bolsa (45 g)',240,3,24,15],['Pizza delgada de pepperoni','1 trozo (grande de 12)',170,7.5,17,8],['Pizza de pepperoni, 4 trozos','4 de 12, delgada',680,30,68,32,1],['Res empanizada','1 mano completa, delgadita',310,28,14,15.5,1],['Burritas con doble jamón','2 burritas',475,28,34,25,1],['Hamburguesa búfalo de Mítica','sin papas, estimada',800,40,65,42],['Cheeseburger de Texas Roadhouse','con papas',1600,55,120,100]].map((a,i)=>({id:'b'+i,n:a[0],por:a[1],k:a[2],p:a[3],c:a[4],g:a[5],f:a[6]||0}));
+['Huevo revuelto con jamón','3 huevos y 3 rebanadas',360,32,4,24,1],['Burrita de jamón y queso','1 tortilla de harina',210,10,16,11.5,1],['Pollo empanizado','1 palma, un dedo de grueso',290,28,14,13,1],['Chapata de pollo empanizado','media barra, 1 porción, manchego y pesto',705,45,66,29,1],['Chapata de pollo o bistec','media barra, 1 porción, manchego y pesto',600,45,52,23,1],['Hamburguesa de pollo búfalo','1 pieza',650,32,58,32],['Papas a la francesa','1 orden mediana',340,4,44,16],['Papas de bolsa','1 bolsa (45 g)',240,3,24,15],['Pizza delgada de pepperoni','1 trozo (grande de 12)',170,7.5,17,8],['Pizza de pepperoni, 4 trozos','4 de 12, delgada',680,30,68,32,1],['Res empanizada','1 mano completa, delgadita',310,28,14,15.5,1],['Burritas con doble jamón','2 burritas',475,28,34,25,1],['Hamburguesa búfalo de Mítica','sin papas, estimada',800,40,65,42],['Cheeseburger de Texas Roadhouse','con papas',1600,55,120,100],['Huevo con jamón y claras','2 huevos, ½ taza de claras, 3 jamones',335,39,5,17,1],['Huevo con salchicha y claras','2 huevos, ½ taza de claras, 1 salchicha de pavo',337,32,4,22]].map((a,i)=>({id:'b'+i,n:a[0],por:a[1],k:a[2],p:a[3],c:a[4],g:a[5],f:a[6]||0}));
 const GRASA={h:[[12,'Abdomen marcado'],[15,'Se nota algo de abdomen'],[20,'Plano, sin marcar'],[25,'Algo de panza'],[30,'Panza notoria'],[36,'Mucha grasa abdominal']],m:[[20,'Muy marcada'],[24,'Tonificada'],[28,'Normal, sin marcar'],[33,'Algo de grasa extra'],[38,'Grasa notoria'],[43,'Mucha grasa']]};
 const MOM=['Desayuno','Comida','Cena','Snack'],plan=()=>D.aj.find(o=>o.id==='plan');
 let fCom=null,mom=null;const fecC=()=>fCom||hoy(),momA=()=>{const h=new Date().getHours();return mom||(h<12?'Desayuno':h<18?'Comida':'Cena')};
+// semana de comidas: [texto, [[alimento, porciones]]]
+const DES=[['2 huevos enteros, ½ taza de claras y 3 rebanadas de jamón',[['Huevo con jamón y claras',1]]],['2 huevos enteros, ½ taza de claras y 1 salchicha de pavo',[['Huevo con salchicha y claras',1]]],['2 burritas: en cada una, 1 tortilla de harina, 2 rebanadas de jamón y 1 de manchego',[['Burritas con doble jamón',1]]]];
+const pol=n=>[`Pollo a la plancha: 2 porciones (toda tu mano, un dedo de grueso)`+(n?`. Arroz: ${n} cucharadas`:', sin arroz'),[['Pechuga de pollo',2],...(n?[['Arroz',n/6]]:[])]],tor=c=>[`Media barra de ${c}: 1 porción de ${c}, 1 rebanada de manchego, 1 cucharada de pesto, lechuga y tomate`,[['Chapata de pollo o bistec',1]]],PLA=['1 plátano',[['Plátano',1]]];
+const SEM=[
+  {d:0,Comida:pol(0),Cena:['Texas: cheeseburger con papas y Coca Cero. Usa tu comida libre',[['Cheeseburger de Texas Roadhouse',1]]]},
+  {d:2,Comida:pol(6),Cena:tor('pollo'),Snack:PLA},
+  {d:0,Comida:['Pollo empanizado: 2 porciones (toda tu mano, un dedo de grueso). Arroz: 3 cucharadas',[['Pollo empanizado',2],['Arroz',.5]]],Cena:['Media barra de empanizado: 1 porción, 1 rebanada de manchego, 1 cucharada de pesto o salsa',[['Chapata de pollo empanizado',1]]]},
+  {d:0,Comida:['Res delgadita: 2 porciones (2 filetes como toda tu mano). Arroz: 3 cucharadas',[['Bistec de res',2],['Arroz',.5]]],Cena:tor('bistec'),Snack:PLA},
+  {d:0,Comida:[pol(6)[0]+'. Frijol: 4 cucharadas',[...pol(6)[1],['Frijoles de la olla',1]]],Cena:tor('pollo'),Snack:PLA},
+  {d:1,Comida:pol(6),Cena:['4 trozos de pizza de pepperoni',[['Pizza de pepperoni, 4 trozos',1]]],Snack:PLA},
+  {d:0,Comida:['Hamburguesa búfalo de Mítica, sin papas',[['Hamburguesa búfalo de Mítica',1]]],Cena:['4 tacos de bistec',[['Taco de bistec',4]]]}];
+const menu=f=>{const x=SEM[dt(f).getDay()],c=ls('des');return{Desayuno:DES[c&&c.f===f&&DES[c.i]?c.i:x.d],Comida:x.Comida,Cena:x.Cena,...(x.Snack?{Snack:x.Snack}:{})}};
+const cosas=l=>l.map(([n,q])=>({...AL.find(o=>o.n===n),q}));
+function pintaMenu(f){
+  const M=menu(f),t=suma(Object.values(M).flatMap(x=>cosas(x[1])));
+  $('menC').innerHTML=`<div class="now"><h3>${f===hoy()?'Hoy te toca':'Te tocaba'}</h3><span class="hint">${n0(t.k)} kcal · ${n0(t.p)} g proteína</span></div>`+MOM.filter(m=>M[m]).map(m=>{const x=suma(cosas(M[m][1])),ya=delDia(f).some(o=>o.pl&&o.m===m);
+    return`<div class="men"><div><b>${m}</b> <span class="hint">${n0(x.k)} kcal · ${n0(x.p)} g</span><p>${M[m][0]}</p></div><div class="fila"><button type="button" class="ghost" data-m="${m}" ${ya?'disabled':''}>${ya?'Anotado ✓':'Me lo comí'}</button>${m==='Desayuno'&&!ya?'<button type="button" class="ghost" data-des>Cambiar</button>':''}</div></div>`}).join('');
+}
 function calculaPlan(x){
   const magra=x.g?x.lm||x.w*(1-x.g/100):null,imc=x.w/(x.t/100)**2,tmb=x.g?370+21.6*magra:10*x.w+6.25*x.t-5*x.e+(x.s==='h'?5:-161),gasto=tmb*x.a,avisos=[];
   const g=x.g?x.g-(x.s==='m'?8:0):null;
@@ -598,7 +618,7 @@ function pintaCom(){
   const b=(n,v,m,u)=>`<div><span>${n}<span>${n0(v)}${m?' de '+n0(m):''} ${u}</span></span>${m?`<div class="pr"><i style="width:${Math.min(100,v/m*100)}%"></i></div>`:''}</div>`;
   $('mac').innerHTML=b('Proteína',t.p,r?.p,'g')+b('Calorías',t.k,r?.k,'kcal')+(r?`<p>Carbos ${n0(t.c)} de ${n0(r.c)} g · Grasa ${n0(t.g)} de ${n0(r.g)} g</p>`:'')+(ex?`<p>Hoy corriste ${fn(km)} km: te sumé ${n0(ex)} kcal.</p>`:'');if(ex){r.k=r.kB;r.c-=Math.round(ex/4)}
   $('mom').innerHTML=MOM.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===momA()}">${m}</button>`).join('');
-  pintaAli();
+  pintaAli();pintaMenu(f);
   $('regC').innerHTML=l.length?MOM.map(m=>{const x=l.filter(o=>o.m===m);return x.length?`<h3>${m} <small style="display:inline">${n0(suma(x).k)} kcal</small></h3>`+x.map(o=>`<div><span><b>${esc(o.n)}</b><small>${n0(o.k*o.q)} kcal · ${n0(o.p*o.q)} g proteína · ${esc(o.por||'1 porción')}</small></span><span class="ct"><button type="button" data-id="${esc(o.id)}" data-q="-.5" aria-label="${o.q<=.5?'Quitar':'Menos'}">${o.q<=.5?'✕':'−'}</button><output>${fn(o.q)}</output><button type="button" data-id="${esc(o.id)}" data-q=".5" aria-label="Más">+</button></span></div>`).join(''):''}).join(''):'<p class="hint">Nada anotado este día.</p>';
   $('ayer').hidden=!!l.length||!delDia(ymd(mas(dt(f),-1))).length;
   pintaPlan(P,r);pintaMeta(P,r);pintaCue(P,r);
@@ -613,6 +633,10 @@ const come=o=>{const f=fecC(),id=nid()+'-'+f;put('com',{id,fecha:f,m:momA(),a:o.
 $('ali').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.x){const o=D.ali.find(x=>x.id===b.dataset.x);if(o){del('ali',o.id);toast('Borrado de tus comidas',()=>put('ali',o))}return}
   const o=[...D.ali,...AL].find(x=>x.id===b.dataset.a);if(o){$('bus').value='';come(o)}};
+$('menC').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=fecC(),M=menu(f);
+  if('des'in b.dataset){ls('des',{f,i:(DES.indexOf(M.Desayuno)+1)%DES.length});return pintaMenu(f)}
+  const m=b.dataset.m,ids=[];for(const o of cosas(M[m][1])){const id=nid()+'-'+f;ids.push(id);put('com',{id,fecha:f,m,a:o.id,n:o.n,por:o.por,k:o.k,p:o.p,c:o.c,g:o.g,q:o.q,pl:1,...metaD(),ts:Date.now()+ids.length})}
+  toast(m+' anotado',()=>ids.forEach(i=>del('com',i)))};
 $('bus').oninput=pintaAli;$('paC').onclick=e=>{if(e.target.closest('button'))papas(fecC())};$('conC').onclick=e=>{if(e.target.closest('[data-libre]'))libre(fecC())};
 $('mom').onclick=e=>{const b=e.target.closest('button');if(b){mom=b.dataset.m;pintaCom()}};
 $('regC').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=D.com.find(x=>x.id===b.dataset.id),q=r1d(o.q+ +b.dataset.q);if(q<=0){del('com',o.id);toast('Quitado: '+o.n,()=>put('com',o))}else put('com',{...o,q})};
