@@ -109,7 +109,7 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 .reg h3,.ali h3{font-size:16px;margin-top:6px}
 .pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.pl b{display:block;font-size:22px;font-weight:400}.pl span{font-size:13px;color:var(--mute)}
 #pesoG svg{display:block;width:100%;height:150px}#pesoG text{font-size:13px;fill:var(--mute)}
-#v-calendario{--cm:#2F6FDB}#v-calendario[data-t=correr]{--cm:#197a4d}#v-calendario[data-t=comida]{--cm:#a8480c}#v-correr .hero{background:#197a4d}
+#v-calendario{--cm:#2F6FDB}#v-calendario[data-t=correr]{--cm:#197a4d}#v-calendario[data-t=comida]{--cm:#a8480c}#v-correr .hero{background:#197a4d}#v-comida .hero{background:#a8480c}
 #v-calendario .hero,.cua .si,.mini i.si,#v-calendario .mom button[aria-pressed=true]{background:var(--cm)!important}#v-calendario .mom{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}#v-calendario .mom button[aria-pressed=true]{border-color:var(--cm)}
 .cua .no{box-shadow:inset 0 0 0 2px var(--line)}
 .sino{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sino button{min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--solid);color:var(--ink);font:inherit}.sino button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -148,6 +148,7 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 .wrapd{touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}.pist{display:block;overflow:hidden}.pist>section{display:none;height:100%;padding-bottom:calc(40px + env(safe-area-inset-bottom));align-content:center;gap:14px}.pist>section.on{display:grid}
 .wrapd .sal{position:absolute;opacity:0;pointer-events:none;bottom:0;left:0}.wrapd .sal:focus-visible{opacity:1}
 .men{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.men .hint{margin-left:4px}.men .fila>*{flex:0 1 auto}.men button:disabled{opacity:.6}
+.wrapd,.wrapd *{touch-action:none}.wrapd,.pist,.pist>section{overflow:hidden!important;overscroll-behavior:none}
 /* pantallas compactas: la primera pantalla llega justo hasta la barra */
 .pan{display:flex;flex-direction:column;gap:10px;min-height:calc(100dvh - 24px - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-width:560px;margin:0 auto 14px}
 .pan .hero,#v-pulso .hero{padding:12px 16px;gap:8px;border-radius:20px}.pan .panel,.lis{padding:10px 14px;border-radius:20px;gap:8px;margin:0!important}.pan .crece{flex:1 0 auto}#cards>.none{padding:12px 4px;font-size:16px}.ej{scroll-margin:24px 0 90px}
@@ -165,10 +166,11 @@ select{min-height:48px;border:1px solid var(--line);border-radius:14px;backgroun
 #v-comida .pan{gap:14px;min-height:0}#v-comida .pan .hero{padding:16px 18px;gap:14px}#v-comida .pan .nav2 h1{font-size:40px;margin:2px 0}#v-comida .pan h3{font-size:19px}#v-comida .lis{padding:4px 18px}#v-comida .lis>details>summary{min-height:56px}#v-comida .pan .panel{padding:16px 18px;gap:14px}#menC>.now{align-items:center}#menC>.now .ghost{font-size:15px;padding:0 14px}
 .enl{border:0;background:none;color:var(--blueT);font-size:15px;padding:10px 0;margin:-4px 0 -10px}
 .pan .nav2 h1{font-size:34px;margin:0}.pan .nav2>div{text-align:center;font-size:14px;line-height:1.3}
-#v-comida .mac{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:14px}#v-comida .mac>p{grid-column:1/-1}
+#v-comida .mac{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:14px}#v-comida .mac>p{grid-column:1/-1}#v-comida .mac .mi{display:flex;align-items:center;gap:8px;font-size:13px}.mi .pr{flex:1;height:5px}.mi>span{flex:none!important}
 #conC{grid-template-columns:minmax(0,1fr) auto;align-items:center}#conC p{font-size:15px;line-height:1.4}#conC .ghost{font-size:15px;padding:0 14px}
 .lis{padding:2px 14px;gap:0}.lis>details{border-top:1px solid var(--line)}.lis>details:first-child{border-top:0}.lis>details>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-size:17px;font-weight:500;list-style:none}.lis>details>summary::-webkit-details-marker{display:none}
-.lis>details>summary span{margin-left:auto;font-size:15px;font-weight:400;color:var(--mute)}.lis>details>summary::after{content:'+';font-size:22px;font-weight:400;color:var(--blueT)}.lis>details[open]>summary::after{content:'−'}
+.lis>details>summary span{margin-left:auto;font-size:15px;font-weight:400;color:var(--mute)}.lis>details>summary::after,.sub>summary::after{content:'';flex:none;width:9px;height:9px;margin:-4px 4px 0 2px;border:solid var(--blueT);border-width:0 2px 2px 0;transform:rotate(45deg)}.lis>details[open]>summary::after,.sub[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
+.sub>summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;font-size:15px;color:var(--mute);list-style:none}.sub>summary::-webkit-details-marker{display:none}
 .lis .cuerpo{display:grid;gap:12px;padding-bottom:14px}
 .fe{display:block;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--solid)}.fe:focus-within{outline:2px solid var(--blue)}
 .fe input{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;margin:0;border:0!important;outline:0!important;background:none;min-height:42px}.fe input::-webkit-date-and-time-value{text-align:left;margin:0}
@@ -416,7 +418,7 @@ function rindio(e,r){
   return d>0?`Mejoraste: ${d} ${d===1?'rep':'reps'} más${en} que la última vez.`:d<0?`${-d} ${d===-1?'rep':'reps'} menos${en} que la última vez.`:`Igual${en} que la última vez.`;
 }
 function tarjeta(e){
-  const id=esc(e.id),k=e.id+'|'+hoy(),ya=regHoy(e),c={...calc(e)},u=esc(e.u),av=t=>`<p class="av ${c.est}"><b>${t}${c.tit||EST[c.est]}.</b> ${esc(c.txt)}</p>`;
+  const id=esc(e.id),k=e.id+'|'+hoy(),ya=regHoy(e),c={...calc(e)},u=esc(e.u),av=t=>`<details class="sub"><summary>${t?'¿Qué hago la próxima vez?':'¿Subo de peso?'}</summary><p class="av ${c.est}"><b>${c.tit||EST[c.est]}.</b> ${esc(c.txt)}</p></details>`;
   if(una(e)&&c.est==='confirma')c.txt='Llegaste al tope en una serie. Confírmalo el día que hagas dos sets y subes.';
   const p=previo(e)||e.otra,sola=una(e),d=dr[k]||{},v=(n,x)=>esc(d[n]??x??''),ab=abE===e.id,med=Object.keys(d).some(n=>n[0]==='r'&&d[n]!==''),
     fila=`<button type="button" class="fi1" data-a="abre" aria-expanded="${ab}">${esc(e.nombre)}<span class="${ya||(!med&&c.est==='sube')?'vd':''}">${med?'Sin guardar':ya?'✓ '+linea(e,ya):c.est==='sube'?`Sube a ${fn(c.w)} ${u}`:p?linea(e,p):'Sin registro'}</span></button>`;
@@ -597,7 +599,7 @@ const AL=[['Huevo','1 pieza',72,6.3,.4,4.8],['Clara de huevo','1 pieza',17,3.6,.
 ['Tortilla de maíz','1 pieza',65,1.7,13.5,.9],['Tortilla de harina','1 mediana',140,3.7,22,4],['Bolillo','1 pieza',190,6.5,37,1.5],['Pan de caja','1 rebanada',75,2.5,13.5,1],['Arroz','6 cucharadas copeteadas',205,4.3,45,.4],['Pasta cocida','1 taza',220,8,43,1.3],['Avena','½ taza en seco (40 g)',152,5.3,27,2.6],['Papa cocida','1 mediana',130,3,30,.2],['Frijoles de la olla','4 cucharadas',115,7.5,20,.5],['Frijoles refritos','4 cucharadas',150,7,19,5],
 ['Plátano','1 pieza',105,1.3,27,.4],['Manzana','1 pieza',95,.5,25,.3],['Naranja','1 pieza',62,1.2,15.4,.2],['Papaya','1 taza',62,.7,15.7,.4],['Ensalada verde','1 taza sin aderezo',20,1.3,3.5,.2],['Verduras cocidas','1 taza',50,2.5,10,.4],['Aguacate','½ pieza',112,1.4,6,10.3],['Cacahuates','30 g',170,7.5,5,14.5],['Almendras','30 g',174,6.3,6.5,15],['Crema de cacahuate','1 cucharada',95,3.6,3.5,8],['Aceite','1 cucharada',119,0,0,13.5],
 ['Taco al pastor','1 pieza',130,8,13,5],['Taco de bistec','1 pieza',140,11,12,5],['Quesadilla de maíz','1 pieza',165,8,14,8.5],['Chilaquiles con pollo','1 plato',600,32,55,28],['Torta de jamón','1 pieza',450,22,50,18],['Hamburguesa sencilla','1 pieza',500,27,40,25],['Pizza','1 rebanada',285,12,36,10.4],['Café con leche','1 taza',75,4,6,4],['Refresco','1 lata',140,0,39,0],['Cerveza','1 lata',153,1.6,12.6,0],
-['Huevo revuelto con jamón','3 huevos y 3 rebanadas',360,32,4,24,1],['Burrita de jamón y queso','1 tortilla de harina',210,10,16,11.5,1],['Pollo empanizado','1 palma, un dedo de grueso',290,28,14,13,1],['Chapata de pollo empanizado','media barra, 1 porción, 2 de manchego, 2 cucharadas de pesto',880,52,67,45,1],['Chapata de pollo o bistec','media barra, 1 porción, 2 de manchego, 2 cucharadas de pesto',775,52,53,39,1],['Hamburguesa de pollo búfalo','1 pieza',650,32,58,32],['Papas a la francesa','1 orden mediana',340,4,44,16],['Papas de bolsa','1 bolsa (45 g)',240,3,24,15],['Pizza delgada de pepperoni','1 trozo (grande de 12)',170,7.5,17,8],['Pizza de pepperoni, 4 trozos','4 de 12, delgada',680,30,68,32,1],['Res empanizada','1 mano completa, delgadita',310,28,14,15.5,1],['Burritas con doble jamón','2 burritas',475,28,34,25,1],['Hamburguesa búfalo de Mítica','sin papas, estimada',800,40,65,42],['Cheeseburger de Texas Roadhouse','con papas',1600,55,120,100],['Huevo con jamón y claras','2 huevos, ½ taza de claras, 3 jamones',335,39,5,17,1],['Huevo con salchicha y claras','2 huevos, ½ taza de claras, 1 salchicha de pavo',337,32,4,22]].map((a,i)=>({id:'b'+i,n:a[0],por:a[1],k:a[2],p:a[3],c:a[4],g:a[5],f:a[6]||0}));
+['Huevo revuelto con jamón','3 huevos y 3 rebanadas',360,32,4,24,1],['Burrita de jamón y queso','1 tortilla de harina',210,10,16,11.5,1],['Pollo empanizado','1 palma, un dedo de grueso',290,28,14,13,1],['Chapata de pollo empanizado','media barra, 1 porción, 2 de manchego, 2 cucharadas de pesto',880,52,67,45,1],['Chapata de pollo o bistec','media barra, 1 porción, 2 de manchego, 2 cucharadas de pesto',775,52,53,39,1],['Hamburguesa de pollo búfalo','1 pieza',650,32,58,32],['Papas a la francesa','1 orden mediana',340,4,44,16],['Papas de bolsa','1 bolsa (45 g)',240,3,24,15],['Pizza delgada de pepperoni','1 trozo (grande de 12)',170,7.5,17,8],['Pizza de pepperoni, 4 trozos','4 de 12, delgada',680,30,68,32,1],['Res empanizada','1 mano completa, delgadita',310,28,14,15.5,1],['Burritas con doble jamón','2 burritas',475,28,34,25,1],['Hamburguesa búfalo de Mítica','sin papas, estimada',800,40,65,42],['Cheeseburger de Texas Roadhouse','con papas',1600,55,120,100],['Huevo con jamón y claras','2 huevos, ½ taza de claras, 3 jamones',335,39,5,17,1],['Huevo con salchicha y claras','2 huevos, ½ taza de claras, 1 salchicha de pavo',337,32,4,22],['Torta de cochinita','1 pieza, estimada',600,30,62,26]].map((a,i)=>({id:'b'+i,n:a[0],por:a[1],k:a[2],p:a[3],c:a[4],g:a[5],f:a[6]||0}));
 const GRASA={h:[[12,'Abdomen marcado'],[15,'Se nota algo de abdomen'],[20,'Plano, sin marcar'],[25,'Algo de panza'],[30,'Panza notoria'],[36,'Mucha grasa abdominal']],m:[[20,'Muy marcada'],[24,'Tonificada'],[28,'Normal, sin marcar'],[33,'Algo de grasa extra'],[38,'Grasa notoria'],[43,'Mucha grasa']]};
 const MOM=['Desayuno','Comida','Cena','Snack'],plan=()=>D.aj.find(o=>o.id==='plan');
 let fCom=null,mom=null;const fecC=()=>fCom||hoy(),momA=()=>{const h=new Date().getHours();return mom||(h<12?'Desayuno':h<18?'Comida':'Cena')};
@@ -612,12 +614,17 @@ const SEM=[
   {d:0,Comida:[pol(3)[0]+'|4 cucharadas de frijol',[...pol(3)[1],['Frijoles de la olla',1]]],Cena:tor('pollo'),Snack:PLA},
   {d:1,Comida:pol(6),Cena:['4 trozos de pizza de pepperoni',[['Pizza de pepperoni, 4 trozos',1]]],Snack:PLA},
   {d:0,Comida:['Hamburguesa búfalo de Mítica|Sin papas',[['Hamburguesa búfalo de Mítica',1]]],Cena:['4 tacos de bistec',[['Taco de bistec',4]]]}];
-const menu=f=>{const x=SEM[dt(f).getDay()],c=ls('des');return{Desayuno:DES[c&&c.f===f&&DES[c.i]?c.i:x.d],Comida:x.Comida,Cena:x.Cena,...(x.Snack?{Snack:x.Snack}:{})}};
+// "Cambiar" recorre primero lo que toca ese día y luego lo demás
+const res=['2 porciones de res delgadita (2 filetes como toda tu mano)|3 cucharadas de arroz',[['Bistec de res',2],['Arroz',.5]]],emp=['Media barra con 1 porción de empanizado|2 rebanadas de manchego|2 cucharadas de pesto',[['Chapata de pollo empanizado',1]]],tac=['4 tacos de bistec',[['Taco de bistec',4]]];
+const OPC={Desayuno:DES,Comida:[pol(3),res,['2 porciones de pollo empanizado (toda tu mano, un dedo de grueso)|3 cucharadas de arroz',[['Pollo empanizado',2],['Arroz',.5]]],['1 torta de cochinita',[['Torta de cochinita',1]]]],Cena:[tor('pollo'),tor('bistec'),emp,tac]};
+const opc=(f,m)=>{const x=SEM[dt(f).getDay()],a=m==='Desayuno'?DES[x.d]:x[m],k=o=>o[0].split('|')[0];return a?[a,...(OPC[m]||[]).filter(o=>k(o)!==k(a))]:[]};
+const cual=(f,m)=>{const c=ls('cam');return c&&c.f===f&&c[m]||0};
+const menu=f=>Object.fromEntries(MOM.map(m=>{const l=opc(f,m);return[m,l[cual(f,m)]||l[0]]}).filter(x=>x[1]));
 const cosas=l=>l.map(([n,q])=>({...AL.find(o=>o.n===n),q}));
 function pintaMenu(f){
-  const M=menu(f),t=suma(Object.values(M).flatMap(x=>cosas(x[1])));
-  $('menC').innerHTML=`<div class="now"><div><h3>${f===hoy()?'Hoy te toca':'Te tocaba'}</h3><span class="hint">${n0(t.k)} kcal · ${n0(t.p)} g proteína</span></div><button type="button" class="ghost" data-sem>Ver semana</button></div>`+MOM.filter(m=>M[m]).map(m=>{const x=suma(cosas(M[m][1])),ya=delDia(f).some(o=>o.pl&&o.m===m);
-    return`<div class="men"><div><b>${m}</b> <span class="hint">${n0(x.k)} kcal · ${n0(x.p)} g</span><ul>${M[m][0].split('|').map(x=>`<li>${x}</li>`).join('')}</ul>${m==='Desayuno'&&!ya?'<button type="button" class="enl" data-des>Cambiar desayuno</button>':''}</div><button type="button" class="ghost" data-m="${m}" ${ya?'disabled':''} aria-label="${m}: ${ya?'anotado':'me lo comí'}">${ya?'Listo ✓':'Lo comí'}</button></div>`}).join('');
+  const M=menu(f),t=suma(Object.values(M).flatMap(x=>cosas(x[1]))),P=plan(),pasa=P&&!D.dc.some(o=>o.fecha===f&&o.l)&&t.k>(calculaPlan(P).k+extraK(f,P))*1.1;
+  $('menC').innerHTML=`<div class="now"><div><h3>${f===hoy()?'Hoy te toca':'Te tocaba'}</h3><span class="hint">${n0(t.k)} kcal · ${n0(t.p)} g proteína${pasa?'<br>Se pasa de tu meta':''}</span></div><button type="button" class="ghost" data-sem>Ver semana</button></div>`+MOM.filter(m=>M[m]).map(m=>{const x=suma(cosas(M[m][1])),ya=delDia(f).some(o=>o.pl&&o.m===m);
+    return`<div class="men"><div><b>${m}</b> <span class="hint">${n0(x.k)} kcal · ${n0(x.p)} g</span><ul>${M[m][0].split('|').map(x=>`<li>${x}</li>`).join('')}</ul>${OPC[m]&&!ya?`<button type="button" class="enl" data-c="${m}" aria-label="Cambiar ${m.toLowerCase()}">Cambiar</button>`:''}</div><button type="button" class="ghost" data-m="${m}" ${ya?'disabled':''} aria-label="${m}: ${ya?'anotado':'me lo comí'}">${ya?'Listo ✓':'Lo comí'}</button></div>`}).join('');
 }
 function pintaSem(){
   const P=plan(),r=P&&calculaPlan(P),hd=dt(hoy()).getDay();
@@ -653,7 +660,7 @@ function pintaCom(){
   if(r){const q=r.k-t.k;$('fN').textContent=n0(Math.abs(q))+' kcal';$('fQ').textContent=q>=0?'te quedan':'arriba de tu plan. Un día no arruina nada; mañana sigues normal.'}
   else{$('fN').textContent=n0(t.k)+' kcal';$('fQ').textContent='llevas en el día'}
   const b=(n,v,m,u)=>`<div><span>${n}<span>${n0(v)}${m?' de '+n0(m):''} ${u}</span></span>${m?`<div class="pr"><i style="width:${Math.min(100,v/m*100)}%"></i></div>`:''}</div>`;
-  $('mac').innerHTML=b('Proteína',t.p,r?.p,'g')+b('Calorías',t.k,r?.k,'')+(r?`<p>Carbos ${n0(t.c)} de ${n0(r.c)} g · Grasa ${n0(t.g)} de ${n0(r.g)} g</p>`:'')+(ex?`<p>Hoy corriste ${fn(km)} km: te sumé ${n0(ex)} kcal.</p>`:'');if(ex){r.k=r.kB;r.c-=Math.round(ex/4)}
+  $('mac').innerHTML=b('Proteína',t.p,r?.p,'g')+b('Calorías',t.k,r?.k,'')+(r?[['Carbos',t.c,r.c],['Grasa',t.g,r.g]].map(([n,v,m])=>`<div class="mi" role="img" aria-label="${n}: ${n0(v)} de ${n0(m)} gramos"><span>${n}</span><div class="pr"><i style="width:${m?Math.min(100,v/m*100):0}%"></i></div></div>`).join(''):'')+(ex?`<p>Hoy corriste ${fn(km)} km: te sumé ${n0(ex)} kcal.</p>`:'');if(ex){r.k=r.kB;r.c-=Math.round(ex/4)}
   $('mom').innerHTML=MOM.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===momA()}">${m}</button>`).join('');
   pintaAli();pintaMenu(f);
   $('regB').textContent=l.length?l.length+(l.length===1?' cosa':' cosas'):'';$('regC').innerHTML=l.length?MOM.map(m=>{const x=l.filter(o=>o.m===m);return x.length?`<h3>${m} <small style="display:inline">${n0(suma(x).k)} kcal</small></h3>`+x.map(o=>`<div><span><b>${esc(o.n)}</b><small>${n0(o.k*o.q)} kcal · ${n0(o.p*o.q)} g proteína · ${esc(o.por||'1 porción')}</small></span><span class="ct"><button type="button" data-id="${esc(o.id)}" data-q="-.5" aria-label="${o.q<=.5?'Quitar':'Menos'}">${o.q<=.5?'✕':'−'}</button><output>${fn(o.q)}</output><button type="button" data-id="${esc(o.id)}" data-q=".5" aria-label="Más">+</button></span></div>`).join(''):''}).join(''):'<p class="hint">Nada anotado este día.</p>';
@@ -673,7 +680,7 @@ $('ali').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.x){const o=D.ali.find(x=>x.id===b.dataset.x);if(o){del('ali',o.id);toast('Borrado de tus comidas',()=>put('ali',o))}return}
   const o=[...D.ali,...AL].find(x=>x.id===b.dataset.a);if(o){$('bus').value='';come(o)}};
 $('menC').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('sem'in b.dataset)return pintaSem();const f=fecC(),M=menu(f);
-  if('des'in b.dataset){ls('des',{f,i:(DES.indexOf(M.Desayuno)+1)%DES.length});return pintaMenu(f)}
+  if(b.dataset.c){const m=b.dataset.c,c=ls('cam');ls('cam',{...(c?.f===f?c:{}),f,[m]:(cual(f,m)+1)%opc(f,m).length});return pintaMenu(f)}
   const m=b.dataset.m,ids=[];for(const o of cosas(M[m][1])){const id=nid()+'-'+f;ids.push(id);put('com',{id,fecha:f,m,a:o.id,n:o.n,por:o.por,k:o.k,p:o.p,c:o.c,g:o.g,q:o.q,pl:1,...metaD(),ts:Date.now()+ids.length})}
   toast(m+' anotado',()=>ids.forEach(i=>del('com',i)))};
 $('bus').oninput=pintaAli;$('paC').onclick=e=>{if(e.target.closest('button'))papas(fecC())};$('conC').onclick=e=>{if(e.target.closest('[data-libre]'))libre(fecC())};
@@ -773,6 +780,7 @@ function abreW(){
 let wN=0,wT=null;
 function pasoW(i){const l=[...$('wP').children];if(i>=l.length)return $('wrap').close();wN=Math.max(0,i);l.forEach((x,j)=>x.classList.toggle('on',j===wN));[...$('wI').children].forEach((x,j)=>x.classList.toggle('si',j<=wN))}
 $('wX').onclick=()=>$('wrap').close();
+$('wrap').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 $('wrap').onpointerdown=e=>{if(e.target!==$('wX'))wT={x:e.clientX,y:e.clientY,id:e.pointerId}};
 $('wrap').onpointermove=e=>{if(wT&&e.pointerId===wT.id){const d=e.clientY-wT.y;$('wrap').style.transform=d>10&&d>Math.abs(e.clientX-wT.x)?`translateY(${d}px)`:''}};
 $('wrap').onpointercancel=()=>{wT=null;$('wrap').style.transform=''};
